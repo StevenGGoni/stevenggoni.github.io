@@ -1,6 +1,6 @@
 ---
 title: "Fundamentos de muestreo y manejo de datos"
-subtitle: "[Versión PDF](https://stevenggoni.github.io/clases/II-1120_02_Fundamentos_muestreo.pdf) <br> II-1120 Estadística para Ingeniería Industrial I <br> II-1123 Estadística para Ingeniería Industrial II (transición)"
+subtitle: "[Versión PDF](https://stevenggoni.github.io/clases/II-1120_02_Fundamentos_muestreo.pdf) <br> II-1120 Estadística para Ingeniería Industrial I"
 date: today
 format: revealjs
 ---
@@ -13,7 +13,6 @@ format: revealjs
 -   Etapas de un muestreo
 -   Muestreo probabilístico
 -   Muestreo no probabilístico
--   Repaso tamaño de muestra (Para II-1123)
 
 ## Preguntas generadoras {.bloques}
 
@@ -33,13 +32,14 @@ format: revealjs
         -   Cuando usted debe recoger los datos (observación, experimento, encuesta o una combinación de estas).
 -   La premisa de esta sesión es:
     -   [¿Cuántos datos necesito?]{.hi} y [¿Cómo debo recogerlos?]{.hi}
+- >Lo relacionado con el tamaño de muestra se aborda con detalle en cursos posteriores. 
 
 # Fundamentos de muestreo {.bloques}
 
 ## Contexto {.bloques}
 
 :::: columns
-::: {.column width="100%" style="text-align: center; font-size: 1.5em;"}
+::: {.column width="100%" style="text-align: center; font-size: 1.4em;"}
 Estas lecciones tienen como propósito desarrollar métodos de muestreo que proporcionen con [el menor costo posible, estimaciones con la suficiente exactitud]{.hi} para los propósitos que se diseñen.
 
 ![](img/eficiencia.png){fig-align="center" width="261"}
@@ -90,14 +90,15 @@ Estas lecciones tienen como propósito desarrollar métodos de muestreo que prop
 -   **Costo reducido**
     -   En poblaciones muy grandes se pueden obtener resultados lo suficientemente exactos cuando se analizan muestras que representan solo una pequeña fracción de la población.
 -   **Mayor rapidez**
-    -   Los datos pueden ser recolectados y resumidos más rápidamente con una muestra que con una enumeración completa. Lo cual es vital cuando se necesita la información con urgencia.
+    -   Los datos pueden ser recolectados y resumidos más rápidamente con una muestra que con una enumeración completa (la población). Lo cual es vital cuando se necesita la información con urgencia.
 :::
 
 ::: {.column width="50%"}
 -   **Más posibilidades**
     -   En casos donde el censo es impracticable habría dos alternativas: muestreo o no tomar los datos. Es por eso que el muestreo da más posibilidades para la obtención de información.
 -   **Mayor exactitud**
-    -   Suena contraintuitivo, pero debido a que el volumen de trabajo es reducido, se puede emplear personal más capacitado y someterlo a más entrenamiento, lo que puede producir resultados más exactos que en el censo.
+    -   Suena contraintuitivo, pero debido a que el volumen de trabajo es reducido, se puede emplear personal más capacitado y someterlo a más entrenamiento, así como mejores instrumentos o más costosos, lo que puede producir resultados más exactos que en el censo.
+    
 :::
 :::::
 
@@ -125,12 +126,12 @@ Cuando el proceso de medida o investigación de las características de cada ele
 
 ## Sesgos {.bloques}
 
--   Cuando el método de recopilación de datos hace que los datos de la muestra reflejen incorrectamente la población. En términos simples, es la diferencia que existe entre un estimador ($\bar{x}$) y un parámetro ($\mu$).
+-   Cuando el método de recopilación de datos hace que los datos de la muestra reflejen incorrectamente la población. En términos simples y numéricos, es la diferencia que existe entre un estimador ($\bar{x}$) y un parámetro ($\mu$).
     -   $|\bar{x}-\mu|$
 -   En este sentido, hay muchos tipos o causas de sesgos:
-    -   No respuesta: personas que deciden no participar en un estudio, por ejemplo, la evaluación docente en la UCR.
-    -   Confusión: cuando se cree que A causa B, existiendo una variable C confusora que causa a A y B simultáneamente. Visualmente: A ← C → B
-    -   Colisionador: similar al de confusión. El colisionador es una variable que es causada por A y B. Visualmente: A → C ← B.
+    -   **No respuesta**: personas que deciden no participar en un estudio, por ejemplo, la evaluación docente en la UCR.
+    -   **Confusión**: cuando se cree que A causa B, existiendo una variable C confusora que causa a A y B simultáneamente. Visualmente: A ← C → B
+    -   **Colisionador**: similar al de confusión. El colisionador es una variable que es causada por A y B. Visualmente: A → C ← B.
 
 ## Ejemplo de sesgo {.bloques}
 
@@ -145,6 +146,7 @@ Cuando el proceso de medida o investigación de las características de cada ele
 -   Por ejemplo:
 
     -   [Todos los emprendedores exitosos abandonaron la universidad, así que dejar la carrera aumenta tus probabilidades de éxito]{.hi}
+    
 :::
 
 ::: {.column .img-fit width="45%"}
@@ -154,9 +156,20 @@ Cuando el proceso de medida o investigación de las características de cada ele
 
 ## Sesgos {.bloques}
 
--   Para el curso [II-1120 Estadística para Ingeniería Industrial I]{.hi}, este tema es una introducción al concepto, que será abordado oportunamente en el desarrollo de las lecciones.
+::::: columns
+::: {.column width="30%"}
 
--   Para el curso [II-1123 Estadística para Ingeniería Industrial II]{.hi}, este tema corresponde a un repaso de lo ya aprendido. De necesitarlo, se le invita a proceder al estudio individual del mismo.
+-   Este tema es una introducción al concepto, que será abordado oportunamente en el desarrollo de las lecciones.
+
+:::
+
+::: {.column .img-fit width="70%"}
+
+![](img/stats_bias.jpg)
+
+:::
+
+::::::
 
 # Etapas <br> Para desarrollar un plan de muestreo
 
@@ -179,7 +192,7 @@ Cuando el proceso de medida o investigación de las características de cada ele
 :::
 
 ::: {.column width="50%"}
-### Consideraciones importantes
+### [Consideraciones importantes]{.hi}
 
 -   Determinar las variables clave que se estudiarán (por ejemplo, edad, ingresos, preferencias, dimensiones críticas de una pieza mecánica, peso, porcentaje de condimentación, percepción de calidad, entre otros).
 -   Especificar si el objetivo es descriptivo (describir características de una población), analítico (encontrar relaciones o diferencias) o predictivo (predecir tendencias o comportamientos futuros).
@@ -196,7 +209,7 @@ Cuando el proceso de medida o investigación de las características de cada ele
 :::
 
 ::: {.column width="50%"}
-### Consideraciones importantes
+### [Consideraciones importantes]{.hi}
 
 -   Especificar criterios de inclusión y exclusión que definan claramente quién pertenece a la población de estudio.
     -   Por ejemplo, edad, ubicación geográfica, comportamiento de compra, etc.
@@ -208,32 +221,64 @@ Cuando el proceso de medida o investigación de las características de cada ele
 
 ::::: columns
 ::: {.column width="50%"}
--   Decidir qué método de muestreo es el más adecuado para obtener una muestra representativa.
+-   Decidir qué **método de muestreo** es el más adecuado para obtener una muestra [representativa]{.hi}.
 
 ![](img/muestreo.png){width="250"}
 :::
 
 ::: {.column width="50%"}
-### Consideraciones importantes
+### [Consideraciones importantes]{.hi}
 
 -   Algunas técnicas de muestreo son más económicas que otras, así como algunas son más precisas.
 -   Lo que se busca es un adecuado balance entre ambas.
 :::
 :::::
 
+# Pausa {.bloques}
+
+## ¿Qué es representatividad? {.bloques}
+
+* Tomado y modificado del material de [@picanumeros](https://www.instagram.com/picanumeros/){target="_blank"}
+* Es la capacidad de una muestra para reflejar fielmente las características de una población. 
+  * Por lo general, muchas personas profesionales, suelen asumir esta relación: A mayor tamaño de muestra, más representatividad. Pero este concepto va mucho más allá.
+  
+    * "al repetir el proceso de muestreo, las muestras tenderían a tener características similares a las de la población, y en consecuencias se podría hacer inferencia eficiente" (Longford, 2008).
+    * "una muestra es representativa respecto a una variable si su distribución en la muestra es igual a su distribución relativa en la población" (Bethlehem, 2009).
+    * "una muestra es representativa si se puede usar para 'reconstruir'cómo es la población - y si podemos dar una medida precisa de cómo de buena es esa reconstrucción" (Lohr, 2022).
+    
+## ¿Qué es representatividad? {.bloques}
+
+:::::: {.columns}
+
+::: {.column}
+
+* Más importante que el concepto de representativad, se coloca el de [aleatoriedad]{.hi} y el de [muestra probabilística]{.hi}, que van a ser estudiados en este curso. 
+
+* El mensaje aquí es que la representatividad va más allá de solo obtener un tamaño de muestra "grande". 
+
+:::
+
+::: {.column .img-fit}
+
+![Tomado de [@picanumeros](https://www.instagram.com/picanumeros/){target="_blank"}](img/representatividad.jpg)
+
+:::
+
+::::::
+
+# Retomemos {.bloques}
+
 ## 4. Determinación del tamaño de la muestra {.bloques}
 
 ::::: columns
 ::: {.column width="50%"}
 -   Calcular el número de elementos necesarios en la muestra para obtener resultados estadísticamente significativos.
-    -   El tamaño de muestra puede determinarse por el método de potencia o el método de intervalos, según se requiera
-    -   Para [II-1120 Estadística para Ingeniería Industrial I]{.hi}, es tema del curso **II-1123 Estadística para Ingeniería Industrial II**.
-    -   Para [II-1123 Estadística para Ingeniería Industrial II - 01:2026]{.hi} fue abordado en el curso **II-0306 Probabilidad y Estadística**, de ser necesario, recurra al estudio individual de este tema.
-    -   Otras formas de obtener tamaños de muestra serán abordados en cursos específicos.
+    -   Las fórmulas para calcular el tamaño de muestra dependen del contexto en el que se requieren, no existe una fórmula única de aplicación universal, pues depende del contexto. 
+    -   Formas de obtener tamaños de muestra serán abordadas en cursos específicos. No obstante se presentan algunas consideraciones relevantes. 
 :::
 
 ::: {.column width="50%"}
-### Consideraciones importantes
+### [Consideraciones importantes]{.hi}
 
 -   Para obtener el tamaño de muestra, al menos necesita:
     -   El nivel de confianza ($1-\alpha$) se selecciona según el contexto
@@ -253,7 +298,7 @@ Cuando el proceso de medida o investigación de las características de cada ele
 :::
 
 ::: {.column width="50%"}
-### Consideraciones importantes
+### [Consideraciones importantes]{.hi}
 
 -   Especificar el método de muestreo seleccionado y los procedimientos exactos que se seguirán.
 -   Definir herramientas y recursos necesarios, como listas de población, software de selección, encuestas, instrumentos de medición, entre otros.
@@ -271,7 +316,7 @@ Cuando el proceso de medida o investigación de las características de cada ele
 :::
 
 ::: {.column width="50%"}
-### Consideraciones importantes
+### [Consideraciones importantes]{.hi}
 
 -   Seguir los protocolos establecidos para asegurar la consistencia y precisión de los datos. Durante la recolección de datos no se improvisa.
 -   Utilizar herramientas tecnológicas, como aplicaciones móviles o encuestas en línea, para facilitar la recolección de datos.
@@ -289,7 +334,7 @@ Cuando el proceso de medida o investigación de las características de cada ele
 :::
 
 ::: {.column width="50%"}
-### Consideraciones importantes
+### [Consideraciones importantes]{.hi}
 
 -   Comparar las características clave de la muestra con las de la población para detectar posibles sesgos.
 -   Utilizar estadísticas descriptivas y gráficas para evaluar la representatividad.
@@ -308,7 +353,7 @@ Cuando el proceso de medida o investigación de las características de cada ele
 :::
 
 ::: {.column width="50%"}
-### Consideraciones importantes
+### [Consideraciones importantes]{.hi}
 
 -   Utilizar técnicas estadísticas apropiadas en función del tipo de datos y de las hipótesis a probar.
 -   Considerar la aplicación de técnicas de ponderación e imputación para corregir sesgos o datos faltantes.
@@ -327,7 +372,7 @@ Cuando el proceso de medida o investigación de las características de cada ele
 :::
 
 ::: {.column width="50%" style="font-size: 0.95em;"}
-### Consideraciones importantes
+### [Consideraciones importantes]{.hi}
 
 -   Documentar el método de selección de la muestra, el tamaño de la muestra, y cualquier ajuste realizado.
 -   Guardar registros de todos los datos recolectados, herramientas utilizadas, y problemas encontrados durante el proceso.
@@ -347,7 +392,7 @@ Cuando el proceso de medida o investigación de las características de cada ele
 :::
 
 ::: {.column width="50%"}
-### Consideraciones importantes
+### [Consideraciones importantes]{.hi}
 
 -   Revisar los resultados para detectar inconsistencias o problemas que sugieran un sesgo de muestreo.
 -   Realizar ajustes en el plan de muestreo si se identifican problemas, como aumentar el tamaño de la muestra o cambiar el método de muestreo.
@@ -373,7 +418,7 @@ Cuando el proceso de medida o investigación de las características de cada ele
 ### Imputación
 
 -   Es una técnica utilizada para "*completar*" los datos faltantes en un conjunto de datos, reemplazando esos valores perdidos con estimaciones razonables.
-    -   Estas estimaciones razonables pueden ser complejas, y no siempre se recomienda imputar, [menos por valores como medias o medianas]{.underline}. Toda imputación introduce un sesgo, lo correcto es reportar esta intervención de los datos.\
+    -   Estas estimaciones razonables pueden ser complejas, y no siempre se recomienda imputar, [menos por valores como medias o medianas]{.underline}. Toda imputación introduce un sesgo; lo correcto es reportar esta intervención de los datos.
 -   Esto ayuda a mantener el tamaño de la muestra y a reducir el sesgo que puede surgir debido a datos incompletos
 :::
 :::::
@@ -382,13 +427,13 @@ Cuando el proceso de medida o investigación de las características de cada ele
 
 ::::: columns
 ::: {.column width="50%"}
-### Ponderación
+### [Ponderación]{.hi}
 
 Supongamos que se realiza una encuesta donde el 30% de los encuestados son jóvenes, pero en realidad, los jóvenes representan el 50% de la población. Se puede asignar un peso mayor a las respuestas de los jóvenes para que los resultados de la encuesta reflejen mejor la realidad demográfica.
 :::
 
 ::: {.column width="60%"}
-### Imputación
+### [Imputación]{.hi}
 
 En encuestas es normal encontrar que las personas no completan alguna información sensible, como el salario. Estos valores faltantes se pueden imputar a partir de las respuestas de otras personas, de respuestas a otras preguntas o una combinación entre ambas.
 
@@ -401,9 +446,9 @@ Por ejemplo, durante la década de los 2000 se podía imputar los valores del sa
 ## Definición {.bloques}
 
 -   Cuando puede calcularse de antemano cuál es la probabilidad de obtener cada una de las muestras que sea posible seleccionar.
--   Es necesario que la selección pueda considerarse como una prueba o [experimento aleatorio]{.underline}.
+-   Es necesario que la selección pueda considerarse como una prueba o [experimento aleatorio]{.hi}.
 -   La aleatoriedad no es un carácter que corresponda estrictamente hablando a una muestra dada, sino al proceso de muestreo usado para obtenerla.
--   Lo que busca el muestreo probabilístico es asegurar la representatividad de la muestra extraída.
+-   Lo que busca el [muestreo probabilístico]{.hi} es asegurar la representatividad de la muestra extraída.
 
 ## Algunos tipos {.bloques}
 
@@ -434,7 +479,7 @@ Por ejemplo, durante la década de los 2000 se podía imputar los valores del sa
 
 ## Muestreo aleatorio simple (MAS) {.bloques}
 
--   Es un método de recolección de 𝑛 unidades en un conjunto de $N$ de tal modo que cada una de las $\binom{N}{n} = \frac{N!}{n!(N-n)!}$ muestras distintas tengan la misma oportunidad de ser elegidas.
+-   Es un método de recolección de 𝑛 unidades en un conjunto de $N$ de tal modo que cada una de las $\binom{N}{n} = \frac{N!}{n!(N-n)!}$ muestras distintas tenga la misma oportunidad de ser elegidas.
 -   En la práctica, este se realiza unidad por unidad, de forma [aleatoria]{.hi}, garantizando la misma oportunidad para aquellas unidades que no hayan salido.
 
 ## Ejemplo 01 {.bloques}
@@ -488,13 +533,17 @@ Todas las unidades de la población tienen la misma probabilidad de ser extraíd
 :::
 :::::
 
-## Muestreo aleatorio estratificado {.bloques style="font-size: 0.9em;"}
+## Muestreo aleatorio estratificado {.bloques}
 
--   En este, la población de $N$ unidades se divide primero en $h$ subpoblaciones de $N_1$,$N_2$,$N_3$, $\cdots$, $N_h$ unidades respectivamente.
+-   En este, la población de $N$ unidades se divide primero en $L$ subpoblaciones de $N_1$,$N_2$,$N_3$, $\cdots$, $N_L$ unidades respectivamente, donde $h=1,2,\ldots,L$ identifica cada estrato. 
 
--   Estas subpoblaciones no se traslapan y en su conjunto comprenden a toda la población: \* $$N = N_1+N_2+N_3+ \cdots+ N_h$$
+-   Estas subpoblaciones no se traslapan y en su conjunto comprenden a toda la población:
 
--   Las subpoblaciones se denominan estratos ($h$). Para obtener todo el beneficio de la estratificación, los valores de los $N_h$ deben ser conocidos.
+  - $$N = N_1+N_2+N_3+ \cdots+ N_L = \sum_{h=1}^{L} N_h$$
+
+## Muestreo aleatorio estratificado {.bloques}
+
+-   Las subpoblaciones se denominan estratos. Para obtener todo el beneficio de la estratificación, los valores de los $N_h$ deben ser conocidos. 
 
 -   Una vez determinados, se extrae una muestra de cada uno, de forma independiente.
 
@@ -608,7 +657,7 @@ Todas las unidades de la población tienen la misma probabilidad de ser extraíd
 
 -   Es más fácil sacar una muestra y a menudo, más fácil hacerlo sin cometer errores.
     -   Puede ahorrar mucho tiempo.
--   Estratifica la población en 𝑛 estratos, lo que lo hace técnicamente más preciso que el aleatorio simple.
+-   Estratifica la población en $n$ estratos, lo que lo hace, en ocasiones, técnicamente más preciso que el aleatorio simple.
 -   Esto también se puede considerar como un conglomerado.
     -   Tema que se aborda adelante.
 -   El éxito del muestreo sistemático con relación al muestreo aleatorio simple o aleatorio estratificado depende mucho de las propiedades de la población.
@@ -636,7 +685,7 @@ Todas las unidades de la población tienen la misma probabilidad de ser extraíd
 -   Si hay **poblaciones autocorrelacionadas**, es decir, que cuando los elementos estén cercanos entre sí (espacial o temporalmente) tienden a parecerse más entre ellos que los que están más alejados. Por ejemplo:
     -   Personas que viven en la misma zona geográfica tienen ingresos económicos similares.
     -   La cantidad de helados vendidos este año se relaciona más con la del año pasado que con la de hace 10 años.
--   En este caso, es mejor estratificar que hacer el MAS. No hay consenso entre si el muestreo sistemático es superior al estratificado.
+-   En este caso, es mejor estratificar que hacer el MAS. No hay consenso sobre si el muestreo sistemático es superior al estratificado.
 
 ## Muestreo aleatorio sistemático {.bloques}
 
@@ -658,8 +707,8 @@ Todas las unidades de la población tienen la misma probabilidad de ser extraíd
 |-----|--------|-----|--------|-----|--------|-----|--------|
 | 1   | 251.25 | 16  | 287.10 | 31  | 306.00 | 46  | 322.00 |
 | 2   | 312.50 | 17  | 290.00 | 32  | 234.25 | 47  | 204.00 |
-| 3   | 504.90 | 18  | 362.50 | 33  | 420.00 | 78  | 225.50 |
-| 4   | 318.60 | 19  | 306.90 | 34  | 241.25 | 79  | 312.00 |
+| 3   | 504.90 | 18  | 362.50 | 33  | 420.00 | 48  | 225.50 |
+| 4   | 318.60 | 19  | 306.90 | 34  | 241.25 | 49  | 312.00 |
 | 5   | 321.25 | 20  | 338.50 | 35  | 292.75 | 50  | 218.25 |
 | 6   | 301.90 | 21  | 305.00 | 36  | 289.00 | 51  | 322.00 |
 | 7   | 320.25 | 22  | 272.00 | 37  | 331.00 | 52  | 278.00 |
@@ -708,7 +757,7 @@ Todas las unidades de la población tienen la misma probabilidad de ser extraíd
 
 ## Muestreo por conglomerados {.bloques}
 
--   [Una etapa]{.hi} suele usarse cuando el conglomerado no es muy grande (o no es caro) medir a todos los elementos.
+-   [Una etapa]{.hi} suele usarse cuando el conglomerado no es muy grande, o no resulta costoso medir a todos los elementos.
 -   [Dos etapas]{.hi} (o más) es más eficiente en costo y manejo de datos en conglomerados grandes.
 -   A partir de tres etapas se conocen como muestreo [polietápico]{.hi}.
 
@@ -810,8 +859,8 @@ Todas las unidades de la población tienen la misma probabilidad de ser extraíd
 ## Muestreo no probabilístico {.bloques}
 
 * A menudo son rechazados o criticados porque no tienen los **fundamentos estadísticos** de los [métodos probabilísticos]{.hi}. 
-  * No obstante, los métodos probabilísticos no son infalibles y pueden tener una tasa de éxito típicamente muy pobre. 
-  * Por ejemplo, entrevista que pregunte sobre temas sensibles (salario, sexualidad, opiniones religiosas).  
+  * No obstante, los métodos probabilísticos no son infalibles y pueden tener una tasa de éxito típicamente muy pobre en algunos casos particulares. 
+  * Por ejemplo, una entrevista que pregunte sobre temas sensibles (salario, sexualidad, opiniones religiosas).  O bien, que al azar se quiera muestrar la percepción de la calidad educativa de la población indígena en la UCR, tendría una tasa de éxito muy baja, pues esa población es relativamente escasa. 
 
 ## Muestreo no probabilístico {.bloques}
 
@@ -828,7 +877,7 @@ Todas las unidades de la población tienen la misma probabilidad de ser extraíd
 * Selecciona aquellos elementos que son convenientes para la investigación. 
 * No hay un patrón definido para la adquisición de los elementos. 
   * Por ejemplo, al realizar una encuesta de preferencia de consumo, para un curso de la universidad, se le envía a compañeros y amigos para que la completen, pues se sabe que ayudarán a llenarla. 
-  * La principal desventaja es que el sesgo introducido puede ser muy grande. Si sus amigos son un nivel socioeconómico particularmente alto, le puede hacer pensar que muchas personas van a estar dispuestas a comprar un nuevo producto. 
+  * La principal desventaja es que el sesgo introducido puede ser muy grande. Si sus amigos son un nivel socioeconómico particularmente alto, le puede hacer pensar que muchas personas van a estar dispuestas a comprar un nuevo producto por un precio irreal. 
 
 ## 2. Muestreo intencional {.bloques}
 
@@ -846,6 +895,7 @@ Todas las unidades de la población tienen la misma probabilidad de ser extraíd
 * Es particularmente útil cuando se buscan elementos o respuestas de una población con características inusuales (gustos/creencias/condiciones médicas). 
 * Siempre empieza con la persona investigadora contactando 1 o 2 personas que cumplen con los criterios y estas a su vez lo ponen en contacto con más personas que cumplen también los criterios. 
   * Ejemplo: percepciones éticas en la comunidad migrante taiwanesa en Costa Rica. 
+  * Otro ejemplo: percepción de la calidad de la comida gluten free en las sodas de la UCR.
 
 ## 5. Muestreo por autoselección {.bloques}
 
@@ -853,69 +903,15 @@ Todas las unidades de la población tienen la misma probabilidad de ser extraíd
 * Es cuando las personas deciden por si mismas, participar de un estudio (pruebas de medicamentos, completar una encuesta, etc).
   * Por ejemplo, colocar un código QR en una pizarra informativa con un enlace a una encuesta. 
 
-# Estimación del tamaño de muestra <br> Repaso para II-1123 Estadística para Ingeniería Industrial II
+# Estimación del tamaño de muestra <br> Algunos consejos a tomar en cuenta
 
 ## Contexto {.bloques}
 
 * Al planear un muestreo, siempre se alcanza una etapa donde hay que tomar una decisión respecto al tamaño de la muestra. Esta es una decisión importante. 
+
 * Una muestra demasiado grande implica un despilfarro de recursos y una muy pequeña disminuye la calidad de los resultados. 
 
-## Tamaño de muestra {.bloques}
-
-* Este componente no deja de ser un repaso, pues el tema de tamaño de muestra se abordó en el curso anterior. 
-* Aquí se detallan algunas diferencias o consideraciones que se deben tener según el tipo de muestreo. 
-* No olvide que el tamaño de muestra también puede obtenerse a partir de [potencia estadística]{.hi}. 
-* Con estas fórmulas podemos estar seguros con un $(1-\alpha)$ de confianza que el error $|\bar{x}-\mu|$ no va a exceder el valor $e$.
-
-
-## Tamaño de muestra {.bloques}
-
-:::::: {.columns}
-
-::: {.column width="33%"}
-
-### Para variables
-
-$$n=\left(\frac{z_{\alpha/2}\cdot \sigma}{e}\right)^2$$
-
-:::
-
-::: {.column width="33%"}
-
-### Para atributos
-
-$$n=\left(\frac{z_{\alpha/2}}{e}\right)^2 \cdot p \cdot q$$
-
-:::
-
-::: {.column width="33%"}
-
-### Factor de corrección por población finita
-
-$$n=\frac{n_o}{1+\frac{n_o}{N}}$$
-
-La fórmula con el factor de corrección para población finita incluido es:  
-
-$$n = \frac{z_{\alpha/2}^2 \cdot \sigma^2 \cdot N}{e^2\cdot (N-1)+z_{\alpha/2}^2\cdot \sigma^2}$$
-
-:::
-
-::::::
-
-## Tamaño de muestra {.bloques}
-
-* El cálculo de $n$ debe dar un resultado [ADIMENSIONAL]{.hi}, por lo que "las unidades" de $\sigma$ y $e$ deben estar en la misma dimensión. 
-* Naturalmente, en el caso de proporciones $p$ y $e$ deben estar en unidades de proporciones (porcentajes).
-
-* [¿Qué es $e$?]{.hi} y [¿cómo escojo $\alpha$]{.hi}
-  * Es el máximo error permitido por la persona investigadora que tiene un IMPACTO sobre el contexto en el que se enmarca el muestreo. Lo mismo ocurre con $\alpha$, depende del contexto. Puede encontrar más detalle en esta [infografía](https://stevenggoni.github.io/infografias/Comprendiendo%20el%20valor%20P.pdf){target="_blank"}.
-
-## Tamaño de muestra {.bloques}
-
-* [¿De dónde saco $\sigma$?]{.hi}
-  * Fuente secundaria: Existen datos históricos
-  * Fuente primaria: Hay que recolectarla con un premuestreo, que puede ser: observación, experimento o encuesta. 
-* Todo tamaño de muestra se debe [redondear] a un número entero. La norma indica que este redondeo siempre debe ser hacia el [entero superior más próximo]{.hi}. 
+* Formas específicas para calcular el tamaño de muestra se van a tratar en cursos posteriores. 
 
 
 ## Bibliografía {.bloques}
@@ -928,7 +924,7 @@ $$n = \frac{z_{\alpha/2}^2 \cdot \sigma^2 \cdot N}{e^2\cdot (N-1)+z_{\alpha/2}^2
 :::
 ::::
 
-## Fundamentos de muestreo y manejo de datos <br> II-1120 Estadística para Ingeniería Industrial I <br> II-1123 Estadística para Ingeniería Industrial II (transición) {.center}
+## Fundamentos de muestreo y manejo de datos <br> II-1120 Estadística para Ingeniería Industrial I {.center}
 
 ### Gracias por su atención <br> Steven García Goñi<br>[steven.garciagoni\@ucr.ac.cr](mailto:steven.garciagoni@ucr.ac.cr) {.subtitle}
 

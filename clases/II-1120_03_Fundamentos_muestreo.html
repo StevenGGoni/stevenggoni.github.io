@@ -6,8 +6,8 @@
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Steven García Goñi steven.garciagoni@ucr.ac.cr">
   <title>Fundamentos de muestreo y manejo de datos</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -29,8 +32,24 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-534cd8e3a96973385dffff3f4709048d.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
   <link rel="stylesheet" href="custom.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -129,7 +148,7 @@
 
 <section class="quarto-title-block center">
   <h1 class="title">Fundamentos de muestreo y manejo de datos</h1>
-  <p class="subtitle"><a href="https://stevenggoni.github.io/clases/II-1120_02_Fundamentos_muestreo.pdf">Versión PDF</a> <br> II-1120 Estadística para Ingeniería Industrial I <br> II-1123 Estadística para Ingeniería Industrial II (transición)</p>
+  <p class="subtitle"><a href="https://stevenggoni.github.io/clases/II-1120_02_Fundamentos_muestreo.pdf">Versión PDF</a> <br> II-1120 Estadística para Ingeniería Industrial I</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -139,7 +158,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </div>
 </div>
 
-  <p class="date">26 de febrero de 2026</p>
+  <p class="date">22 de julio de 2026</p>
 </section>
 <section class="slide level2 bloques">
 <h2>Agenda</h2>
@@ -150,7 +169,6 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <li>Etapas de un muestreo</li>
 <li>Muestreo probabilístico</li>
 <li>Muestreo no probabilístico</li>
-<li>Repaso tamaño de muestra (Para II-1123)</li>
 </ul>
 </section>
 <section class="slide level2 bloques">
@@ -184,6 +202,9 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <ul>
 <li><span class="hi">¿Cuántos datos necesito?</span> y <span class="hi">¿Cómo debo recogerlos?</span></li>
 </ul></li>
+<li><blockquote>
+<p>Lo relacionado con el tamaño de muestra se aborda con detalle en cursos posteriores.</p>
+</blockquote></li>
 </ul>
 </section>
 <section>
@@ -194,7 +215,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <section class="slide level2 bloques">
 <h2>Contexto</h2>
 <div class="columns">
-<div class="column" style="text-align: center; font-size: 1.5em;">
+<div class="column" style="text-align: center; font-size: 1.4em;">
 <p>Estas lecciones tienen como propósito desarrollar métodos de muestreo que proporcionen con <span class="hi">el menor costo posible, estimaciones con la suficiente exactitud</span> para los propósitos que se diseñen.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -251,7 +272,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </ul></li>
 <li><strong>Mayor rapidez</strong>
 <ul>
-<li>Los datos pueden ser recolectados y resumidos más rápidamente con una muestra que con una enumeración completa. Lo cual es vital cuando se necesita la información con urgencia.</li>
+<li>Los datos pueden ser recolectados y resumidos más rápidamente con una muestra que con una enumeración completa (la población). Lo cual es vital cuando se necesita la información con urgencia.</li>
 </ul></li>
 </ul>
 </div><div class="column" style="width:50%;">
@@ -262,7 +283,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </ul></li>
 <li><strong>Mayor exactitud</strong>
 <ul>
-<li>Suena contraintuitivo, pero debido a que el volumen de trabajo es reducido, se puede emplear personal más capacitado y someterlo a más entrenamiento, lo que puede producir resultados más exactos que en el censo.</li>
+<li>Suena contraintuitivo, pero debido a que el volumen de trabajo es reducido, se puede emplear personal más capacitado y someterlo a más entrenamiento, así como mejores instrumentos o más costosos, lo que puede producir resultados más exactos que en el censo.</li>
 </ul></li>
 </ul>
 </div></div>
@@ -284,15 +305,15 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <section class="slide level2 bloques">
 <h2>Sesgos</h2>
 <ul>
-<li>Cuando el método de recopilación de datos hace que los datos de la muestra reflejen incorrectamente la población. En términos simples, es la diferencia que existe entre un estimador (<span class="math inline">\(\bar{x}\)</span>) y un parámetro (<span class="math inline">\(\mu\)</span>).
+<li>Cuando el método de recopilación de datos hace que los datos de la muestra reflejen incorrectamente la población. En términos simples y numéricos, es la diferencia que existe entre un estimador (<span class="math inline">\bar{x}</span>) y un parámetro (<span class="math inline">\mu</span>).
 <ul>
-<li><span class="math inline">\(|\bar{x}-\mu|\)</span></li>
+<li><span class="math inline">|\bar{x}-\mu|</span></li>
 </ul></li>
 <li>En este sentido, hay muchos tipos o causas de sesgos:
 <ul>
-<li>No respuesta: personas que deciden no participar en un estudio, por ejemplo, la evaluación docente en la UCR.</li>
-<li>Confusión: cuando se cree que A causa B, existiendo una variable C confusora que causa a A y B simultáneamente. Visualmente: A ← C → B</li>
-<li>Colisionador: similar al de confusión. El colisionador es una variable que es causada por A y B. Visualmente: A → C ← B.</li>
+<li><strong>No respuesta</strong>: personas que deciden no participar en un estudio, por ejemplo, la evaluación docente en la UCR.</li>
+<li><strong>Confusión</strong>: cuando se cree que A causa B, existiendo una variable C confusora que causa a A y B simultáneamente. Visualmente: A ← C → B</li>
+<li><strong>Colisionador</strong>: similar al de confusión. El colisionador es una variable que es causada por A y B. Visualmente: A → C ← B.</li>
 </ul></li>
 </ul>
 </section>
@@ -322,10 +343,14 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </section>
 <section class="slide level2 bloques">
 <h2>Sesgos</h2>
+<div class="columns">
+<div class="column" style="width:30%;">
 <ul>
-<li><p>Para el curso <span class="hi">II-1120 Estadística para Ingeniería Industrial I</span>, este tema es una introducción al concepto, que será abordado oportunamente en el desarrollo de las lecciones.</p></li>
-<li><p>Para el curso <span class="hi">II-1123 Estadística para Ingeniería Industrial II</span>, este tema corresponde a un repaso de lo ya aprendido. De necesitarlo, se le invita a proceder al estudio individual del mismo.</p></li>
+<li>Este tema es una introducción al concepto, que será abordado oportunamente en el desarrollo de las lecciones.</li>
 </ul>
+</div><div class="column img-fit" style="width:70%;">
+<p><img data-src="img/stats_bias.jpg"></p>
+</div></div>
 </section></section>
 <section>
 <section class="title-slide slide level1 center">
@@ -355,7 +380,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </ul>
 <p><img data-src="img/goal.png" width="250"></p>
 </div><div class="column" style="width:50%;">
-<h3>Consideraciones importantes</h3>
+<h3><span class="hi">Consideraciones importantes</span></h3>
 <ul>
 <li>Determinar las variables clave que se estudiarán (por ejemplo, edad, ingresos, preferencias, dimensiones críticas de una pieza mecánica, peso, porcentaje de condimentación, percepción de calidad, entre otros).</li>
 <li>Especificar si el objetivo es descriptivo (describir características de una población), analítico (encontrar relaciones o diferencias) o predictivo (predecir tendencias o comportamientos futuros).</li>
@@ -371,7 +396,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </ul>
 <p><img data-src="img/poblacion.png" width="250"></p>
 </div><div class="column" style="width:50%;">
-<h3>Consideraciones importantes</h3>
+<h3><span class="hi">Consideraciones importantes</span></h3>
 <ul>
 <li>Especificar criterios de inclusión y exclusión que definan claramente quién pertenece a la población de estudio.
 <ul>
@@ -386,16 +411,58 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>Decidir qué método de muestreo es el más adecuado para obtener una muestra representativa.</li>
+<li>Decidir qué <strong>método de muestreo</strong> es el más adecuado para obtener una muestra <span class="hi">representativa</span>.</li>
 </ul>
 <p><img data-src="img/muestreo.png" width="250"></p>
 </div><div class="column" style="width:50%;">
-<h3>Consideraciones importantes</h3>
+<h3><span class="hi">Consideraciones importantes</span></h3>
 <ul>
 <li>Algunas técnicas de muestreo son más económicas que otras, así como algunas son más precisas.</li>
 <li>Lo que se busca es un adecuado balance entre ambas.</li>
 </ul>
 </div></div>
+</section></section>
+<section>
+<section class="title-slide slide level1 bloques center">
+<h1>Pausa</h1>
+
+</section>
+<section class="slide level2 bloques">
+<h2>¿Qué es representatividad?</h2>
+<ul>
+<li>Tomado y modificado del material de <a href="https://www.instagram.com/picanumeros/" target="_blank"><span class="citation" data-cites="picanumeros">@picanumeros</span></a></li>
+<li>Es la capacidad de una muestra para reflejar fielmente las características de una población.
+<ul>
+<li><p>Por lo general, muchas personas profesionales, suelen asumir esta relación: A mayor tamaño de muestra, más representatividad. Pero este concepto va mucho más allá.</p>
+<ul>
+<li>“al repetir el proceso de muestreo, las muestras tenderían a tener características similares a las de la población, y en consecuencias se podría hacer inferencia eficiente” (Longford, 2008).</li>
+<li>“una muestra es representativa respecto a una variable si su distribución en la muestra es igual a su distribución relativa en la población” (Bethlehem, 2009).</li>
+<li>“una muestra es representativa si se puede usar para ’reconstruir’cómo es la población - y si podemos dar una medida precisa de cómo de buena es esa reconstrucción” (Lohr, 2022).</li>
+</ul></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2 bloques">
+<h2>¿Qué es representatividad?</h2>
+<div class="columns">
+<div class="column">
+<ul>
+<li><p>Más importante que el concepto de representativad, se coloca el de <span class="hi">aleatoriedad</span> y el de <span class="hi">muestra probabilística</span>, que van a ser estudiados en este curso.</p></li>
+<li><p>El mensaje aquí es que la representatividad va más allá de solo obtener un tamaño de muestra “grande”.</p></li>
+</ul>
+</div><div class="column img-fit">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<figcaption>Tomado de <a href="https://www.instagram.com/picanumeros/" target="_blank"><span class="citation" data-cites="picanumeros">@picanumeros</span></a></figcaption>
+<p><img data-src="img/representatividad.jpg"></p>
+</figure>
+</div>
+</div></div>
+</section></section>
+<section>
+<section class="title-slide slide level1 bloques center">
+<h1>Retomemos</h1>
+
 </section>
 <section class="slide level2 bloques">
 <h2>4. Determinación del tamaño de la muestra</h2>
@@ -404,21 +471,19 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <ul>
 <li>Calcular el número de elementos necesarios en la muestra para obtener resultados estadísticamente significativos.
 <ul>
-<li>El tamaño de muestra puede determinarse por el método de potencia o el método de intervalos, según se requiera</li>
-<li>Para <span class="hi">II-1120 Estadística para Ingeniería Industrial I</span>, es tema del curso <strong>II-1123 Estadística para Ingeniería Industrial II</strong>.</li>
-<li>Para <span class="hi">II-1123 Estadística para Ingeniería Industrial II - 01:2026</span> fue abordado en el curso <strong>II-0306 Probabilidad y Estadística</strong>, de ser necesario, recurra al estudio individual de este tema.</li>
-<li>Otras formas de obtener tamaños de muestra serán abordados en cursos específicos.</li>
+<li>Las fórmulas para calcular el tamaño de muestra dependen del contexto en el que se requieren, no existe una fórmula única de aplicación universal, pues depende del contexto.</li>
+<li>Formas de obtener tamaños de muestra serán abordadas en cursos específicos. No obstante se presentan algunas consideraciones relevantes.</li>
 </ul></li>
 </ul>
 </div><div class="column" style="width:50%;">
-<h3>Consideraciones importantes</h3>
+<h3><span class="hi">Consideraciones importantes</span></h3>
 <ul>
 <li>Para obtener el tamaño de muestra, al menos necesita:
 <ul>
-<li>El nivel de confianza (<span class="math inline">\(1-\alpha\)</span>) se selecciona según el contexto</li>
-<li>El margen de error (<span class="math inline">\(e\)</span>) debe ser aceptable en función del contexto</li>
-<li>La variabilidad (<span class="math inline">\(s\)</span>) es intrínseca a los datos, tome en cuenta que entre más variable sea, más datos requerirá.</li>
-<li>El tamaño de la población (<span class="math inline">\(N\)</span>) es intrínseco a la población, también puede desconocerse.</li>
+<li>El nivel de confianza (<span class="math inline">1-\alpha</span>) se selecciona según el contexto</li>
+<li>El margen de error (<span class="math inline">e</span>) debe ser aceptable en función del contexto</li>
+<li>La variabilidad (<span class="math inline">s</span>) es intrínseca a los datos, tome en cuenta que entre más variable sea, más datos requerirá.</li>
+<li>El tamaño de la población (<span class="math inline">N</span>) es intrínseco a la población, también puede desconocerse.</li>
 </ul></li>
 </ul>
 </div></div>
@@ -432,7 +497,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </ul>
 <p><img data-src="img/sample_size.png" width="250"></p>
 </div><div class="column" style="width:50%;">
-<h3>Consideraciones importantes</h3>
+<h3><span class="hi">Consideraciones importantes</span></h3>
 <ul>
 <li>Especificar el método de muestreo seleccionado y los procedimientos exactos que se seguirán.</li>
 <li>Definir herramientas y recursos necesarios, como listas de población, software de selección, encuestas, instrumentos de medición, entre otros.</li>
@@ -449,7 +514,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </ul>
 <p><img data-src="img/plan_muestreo.png" width="250"></p>
 </div><div class="column" style="width:50%;">
-<h3>Consideraciones importantes</h3>
+<h3><span class="hi">Consideraciones importantes</span></h3>
 <ul>
 <li>Seguir los protocolos establecidos para asegurar la consistencia y precisión de los datos. Durante la recolección de datos no se improvisa.</li>
 <li>Utilizar herramientas tecnológicas, como aplicaciones móviles o encuestas en línea, para facilitar la recolección de datos.</li>
@@ -466,7 +531,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </ul>
 <p><img data-src="img/representativo.png" width="250"></p>
 </div><div class="column" style="width:50%;">
-<h3>Consideraciones importantes</h3>
+<h3><span class="hi">Consideraciones importantes</span></h3>
 <ul>
 <li>Comparar las características clave de la muestra con las de la población para detectar posibles sesgos.</li>
 <li>Utilizar estadísticas descriptivas y gráficas para evaluar la representatividad.</li>
@@ -484,7 +549,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </ul>
 <p><img data-src="img/analisis.png" width="250"></p>
 </div><div class="column" style="width:50%;">
-<h3>Consideraciones importantes</h3>
+<h3><span class="hi">Consideraciones importantes</span></h3>
 <ul>
 <li>Utilizar técnicas estadísticas apropiadas en función del tipo de datos y de las hipótesis a probar.</li>
 <li>Considerar la aplicación de técnicas de ponderación e imputación para corregir sesgos o datos faltantes.</li>
@@ -502,7 +567,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </ul>
 <p><img data-src="img/documentacion.png" width="250"></p>
 </div><div class="column" style="font-size: 0.95em;">
-<h3>Consideraciones importantes</h3>
+<h3><span class="hi">Consideraciones importantes</span></h3>
 <ul>
 <li>Documentar el método de selección de la muestra, el tamaño de la muestra, y cualquier ajuste realizado.</li>
 <li>Guardar registros de todos los datos recolectados, herramientas utilizadas, y problemas encontrados durante el proceso.
@@ -523,7 +588,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </ul>
 <p><img data-src="img/revision.png" width="250"></p>
 </div><div class="column" style="width:50%;">
-<h3>Consideraciones importantes</h3>
+<h3><span class="hi">Consideraciones importantes</span></h3>
 <ul>
 <li>Revisar los resultados para detectar inconsistencias o problemas que sugieran un sesgo de muestreo.</li>
 <li>Realizar ajustes en el plan de muestreo si se identifican problemas, como aumentar el tamaño de la muestra o cambiar el método de muestreo.</li>
@@ -552,8 +617,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <ul>
 <li>Es una técnica utilizada para “<em>completar</em>” los datos faltantes en un conjunto de datos, reemplazando esos valores perdidos con estimaciones razonables.
 <ul>
-<li>Estas estimaciones razonables pueden ser complejas, y no siempre se recomienda imputar, <u>menos por valores como medias o medianas</u>. Toda imputación introduce un sesgo, lo correcto es reportar esta intervención de los datos.<br>
-</li>
+<li>Estas estimaciones razonables pueden ser complejas, y no siempre se recomienda imputar, <u>menos por valores como medias o medianas</u>. Toda imputación introduce un sesgo; lo correcto es reportar esta intervención de los datos.</li>
 </ul></li>
 <li>Esto ayuda a mantener el tamaño de la muestra y a reducir el sesgo que puede surgir debido a datos incompletos</li>
 </ul>
@@ -563,10 +627,10 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <h2>Ejemplos</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<h3>Ponderación</h3>
+<h3><span class="hi">Ponderación</span></h3>
 <p>Supongamos que se realiza una encuesta donde el 30% de los encuestados son jóvenes, pero en realidad, los jóvenes representan el 50% de la población. Se puede asignar un peso mayor a las respuestas de los jóvenes para que los resultados de la encuesta reflejen mejor la realidad demográfica.</p>
 </div><div class="column" style="width:60%;">
-<h3>Imputación</h3>
+<h3><span class="hi">Imputación</span></h3>
 <p>En encuestas es normal encontrar que las personas no completan alguna información sensible, como el salario. Estos valores faltantes se pueden imputar a partir de las respuestas de otras personas, de respuestas a otras preguntas o una combinación entre ambas.</p>
 <p>Por ejemplo, durante la década de los 2000 se podía imputar los valores del salario de las personas con base en el índice de tenencia de artículos. Era más probable que las personas encuestadas respondieran qué artículos tenían: televisor, teléfono, etc.</p>
 </div></div>
@@ -580,9 +644,9 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <h2>Definición</h2>
 <ul>
 <li>Cuando puede calcularse de antemano cuál es la probabilidad de obtener cada una de las muestras que sea posible seleccionar.</li>
-<li>Es necesario que la selección pueda considerarse como una prueba o <u>experimento aleatorio</u>.</li>
+<li>Es necesario que la selección pueda considerarse como una prueba o <span class="hi">experimento aleatorio</span>.</li>
 <li>La aleatoriedad no es un carácter que corresponda estrictamente hablando a una muestra dada, sino al proceso de muestreo usado para obtenerla.</li>
-<li>Lo que busca el muestreo probabilístico es asegurar la representatividad de la muestra extraída.</li>
+<li>Lo que busca el <span class="hi">muestreo probabilístico</span> es asegurar la representatividad de la muestra extraída.</li>
 </ul>
 </section>
 <section class="slide level2 bloques">
@@ -618,7 +682,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <section class="slide level2 bloques">
 <h2>Muestreo aleatorio simple (MAS)</h2>
 <ul>
-<li>Es un método de recolección de 𝑛 unidades en un conjunto de <span class="math inline">\(N\)</span> de tal modo que cada una de las <span class="math inline">\(\binom{N}{n} = \frac{N!}{n!(N-n)!}\)</span> muestras distintas tengan la misma oportunidad de ser elegidas.</li>
+<li>Es un método de recolección de 𝑛 unidades en un conjunto de <span class="math inline">N</span> de tal modo que cada una de las <span class="math inline">\binom{N}{n} = \frac{N!}{n!(N-n)!}</span> muestras distintas tenga la misma oportunidad de ser elegidas.</li>
 <li>En la práctica, este se realiza unidad por unidad, de forma <span class="hi">aleatoria</span>, garantizando la misma oportunidad para aquellas unidades que no hayan salido.</li>
 </ul>
 </section>
@@ -628,11 +692,11 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <li>Un proceso de fabricación genera 20 unidades cada hora. Se tiene que tomar una muestra de 4 unidades por hora.</li>
 <li>¿Cuántas son todas las posibles muestras aleatorias?
 <ul>
-<li><span class="math display">\[\binom{N}{n}=4845\]</span></li>
+<li><span class="math display">\binom{N}{n}=4845</span></li>
 </ul></li>
 <li>¿Cuál es la probabilidad de cada muestra?
 <ul>
-<li><span class="math display">\[\frac{1}{4845}=0.02\%\]</span></li>
+<li><span class="math display">\frac{1}{4845}=0.02\%</span></li>
 </ul></li>
 </ul>
 </section>
@@ -677,12 +741,18 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </ul>
 </div></div>
 </section>
-<section class="slide level2 bloques" style="font-size: 0.9em;">
+<section class="slide level2 bloques">
 <h2>Muestreo aleatorio estratificado</h2>
 <ul>
-<li><p>En este, la población de <span class="math inline">\(N\)</span> unidades se divide primero en <span class="math inline">\(h\)</span> subpoblaciones de <span class="math inline">\(N_1\)</span>,<span class="math inline">\(N_2\)</span>,<span class="math inline">\(N_3\)</span>, <span class="math inline">\(\cdots\)</span>, <span class="math inline">\(N_h\)</span> unidades respectivamente.</p></li>
-<li><p>Estas subpoblaciones no se traslapan y en su conjunto comprenden a toda la población: * <span class="math display">\[N = N_1+N_2+N_3+ \cdots+ N_h\]</span></p></li>
-<li><p>Las subpoblaciones se denominan estratos (<span class="math inline">\(h\)</span>). Para obtener todo el beneficio de la estratificación, los valores de los <span class="math inline">\(N_h\)</span> deben ser conocidos.</p></li>
+<li><p>En este, la población de <span class="math inline">N</span> unidades se divide primero en <span class="math inline">L</span> subpoblaciones de <span class="math inline">N_1</span>,<span class="math inline">N_2</span>,<span class="math inline">N_3</span>, <span class="math inline">\cdots</span>, <span class="math inline">N_L</span> unidades respectivamente, donde <span class="math inline">h=1,2,\ldots,L</span> identifica cada estrato.</p></li>
+<li><p>Estas subpoblaciones no se traslapan y en su conjunto comprenden a toda la población:</p></li>
+<li><p><span class="math display">N = N_1+N_2+N_3+ \cdots+ N_L = \sum_{h=1}^{L} N_h</span></p></li>
+</ul>
+</section>
+<section class="slide level2 bloques">
+<h2>Muestreo aleatorio estratificado</h2>
+<ul>
+<li><p>Las subpoblaciones se denominan estratos. Para obtener todo el beneficio de la estratificación, los valores de los <span class="math inline">N_h</span> deben ser conocidos.</p></li>
 <li><p>Una vez determinados, se extrae una muestra de cada uno, de forma independiente.</p>
 <ul>
 <li>Si se toma una <span class="hi">muestra aleatoria simple</span> de cada estrato, el procedimiento total será un muestreo aleatorio estratificado.</li>
@@ -706,13 +776,13 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <section class="slide level2 bloques">
 <h2>Asignación por ponderación</h2>
 <ul>
-<li><p>Una vez definido el estrato (<span class="math inline">\(h\)</span>), se puede definir la ponderación del estrato (<span class="math inline">\(W_h\)</span>), que está dada por:</p>
+<li><p>Una vez definido el estrato (<span class="math inline">h</span>), se puede definir la ponderación del estrato (<span class="math inline">W_h</span>), que está dada por:</p>
 <ul>
-<li><span class="math display">\[W_h = \frac{N_h}{N}\]</span></li>
+<li><span class="math display">W_h = \frac{N_h}{N}</span></li>
 </ul></li>
-<li><p>De tal forma que, una vez que se ha determinado el tamaño de muestra (<span class="math inline">\(n\)</span>), la cantidad de muestras por estrato está dado por:</p>
+<li><p>De tal forma que, una vez que se ha determinado el tamaño de muestra (<span class="math inline">n</span>), la cantidad de muestras por estrato está dado por:</p>
 <ul>
-<li><span class="math display">\[n_h=n\cdot W_h\]</span></li>
+<li><span class="math display">n_h=n\cdot W_h</span></li>
 </ul></li>
 </ul>
 </section>
@@ -722,10 +792,10 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <li><p>La asignación también puede hacerse con base en criterios de costo.</p></li>
 <li><p>Por ejemplo:</p>
 <ul>
-<li>En una empresa hay tres turnos de trabajo, diurno, vespertino y nocturno, obtener muestras en estos turnos de trabajo tiene un costo diferente (<span class="math inline">\(c_h\)</span>), puesto que el salario de las personas trabajadoras es mayor conforme avanzan los turnos. Y puede tener variaciones diferentes (<span class="math inline">\(s_h\)</span>).</li>
+<li>En una empresa hay tres turnos de trabajo, diurno, vespertino y nocturno, obtener muestras en estos turnos de trabajo tiene un costo diferente (<span class="math inline">c_h</span>), puesto que el salario de las personas trabajadoras es mayor conforme avanzan los turnos. Y puede tener variaciones diferentes (<span class="math inline">s_h</span>).</li>
 </ul></li>
 <li><p>Se puede utilizar un tipo de <span class="hi">asignación óptima</span> que minimice el costo del muestreo, sin perder representatividad.</p></li>
-<li><p><span class="math display">\[n_h = n\cdot \frac{W_h\cdot \frac{s_h}{\sqrt{c_h}}} {\sum_{h=1}^{L}W_h\cdot \frac{s_h}{\sqrt{c_h}}}\]</span></p></li>
+<li><p><span class="math display">n_h = n\cdot \frac{W_h\cdot \frac{s_h}{\sqrt{c_h}}} {\sum_{h=1}^{L}W_h\cdot \frac{s_h}{\sqrt{c_h}}}</span></p></li>
 </ul>
 </section>
 <section class="slide level2 bloques">
@@ -741,22 +811,22 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <section class="slide level2 bloques">
 <h2>Ejemplo 02</h2>
 <ul>
-<li><p>El distribuidor tiene suficiente tiempo y dinero para obtener datos sobre ventas mensuales con <span class="math inline">\(n=20\)</span> almacenes. Decide aplicar la asignación proporcional.</p></li>
-<li><p>Calcule <span class="math inline">\(W_h\)</span> para cada estrato</p>
+<li><p>El distribuidor tiene suficiente tiempo y dinero para obtener datos sobre ventas mensuales con <span class="math inline">n=20</span> almacenes. Decide aplicar la asignación proporcional.</p></li>
+<li><p>Calcule <span class="math inline">W_h</span> para cada estrato</p>
 <ul>
-<li><span class="math display">\[W_h=\frac{N_h}{N} = 0.20 | 0.30 | 0.25 | 0.25\]</span></li>
+<li><span class="math display">W_h=\frac{N_h}{N} = 0.20 | 0.30 | 0.25 | 0.25</span></li>
 </ul></li>
-<li><p>Calcule el tamaño de muestra (<span class="math inline">\(n_h\)</span>) para cada estrato, sabiendo ya el valor de <span class="math inline">\(n\)</span>.</p>
+<li><p>Calcule el tamaño de muestra (<span class="math inline">n_h</span>) para cada estrato, sabiendo ya el valor de <span class="math inline">n</span>.</p>
 <ul>
-<li><span class="math display">\[n_h=n\cdot W_h = 4 | 6 | 5 | 5\]</span></li>
+<li><span class="math display">n_h=n\cdot W_h = 4 | 6 | 5 | 5</span></li>
 </ul></li>
 </ul>
 </section>
 <section class="slide level2 bloques">
 <h2>Ejemplo 03</h2>
 <ul>
-<li>Suponga una situación ficticia en la que se va a realizar un muestreo estratificado en los tres turnos de trabajo de una empresa, cada turno puede tener una variabilidad distinta (<span class="math inline">\(s_h\)</span>) y además ya se sabe que el costo de tener personal muestreando es diferente en cada turno (<span class="math inline">\(c_h\)</span>).</li>
-<li>Se sabe que la producción en cada turno de trabajo (<span class="math inline">\(N_h\)</span>) es 1000, 2000 y 1500 unidades respectivamente y que el costo del segundo y tercer turno, respecto al primero es el doble y el triple respectivamente.</li>
+<li>Suponga una situación ficticia en la que se va a realizar un muestreo estratificado en los tres turnos de trabajo de una empresa, cada turno puede tener una variabilidad distinta (<span class="math inline">s_h</span>) y además ya se sabe que el costo de tener personal muestreando es diferente en cada turno (<span class="math inline">c_h</span>).</li>
+<li>Se sabe que la producción en cada turno de trabajo (<span class="math inline">N_h</span>) es 1000, 2000 y 1500 unidades respectivamente y que el costo del segundo y tercer turno, respecto al primero es el doble y el triple respectivamente.</li>
 </ul>
 </section>
 <section class="slide level2 bloques">
@@ -770,10 +840,10 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Estrato <span class="math inline">\(h\)</span></th>
-<th><span class="math inline">\(N_h\)</span></th>
-<th><span class="math inline">\(s_h\)</span></th>
-<th><span class="math inline">\(c_h\)</span></th>
+<th>Estrato <span class="math inline">h</span></th>
+<th><span class="math inline">N_h</span></th>
+<th><span class="math inline">s_h</span></th>
+<th><span class="math inline">c_h</span></th>
 </tr>
 </thead>
 <tbody>
@@ -800,15 +870,15 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </div>
 </div><div class="column" style="width:50%;">
 <ul>
-<li>Se sabe que se requiere un tamaño de muestra (<span class="math inline">\(n\)</span>) de 60 unidades.</li>
+<li>Se sabe que se requiere un tamaño de muestra (<span class="math inline">n</span>) de 60 unidades.</li>
 <li>Determine el tamaño de muestra por estrato usando asignación óptima:</li>
 </ul>
 <div class="center">
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Estrato <span class="math inline">\(h\)</span></th>
-<th><span class="math inline">\(n_h\)</span></th>
+<th>Estrato <span class="math inline">h</span></th>
+<th><span class="math inline">n_h</span></th>
 </tr>
 </thead>
 <tbody>
@@ -835,10 +905,10 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <div class="column" style="width:70%;">
 <ul>
 <li><p>Difiere del muestreo aleatorio simple.</p></li>
-<li><p>Suponga <span class="math inline">\(N\)</span> unidades de la población que se numeran de 1 a <span class="math inline">\(N\)</span> en cierto orden, para elegir una muestra de <span class="math inline">\(n\)</span> unidades se toma una unidad al azar entre las <span class="math inline">\(k\)</span> primeras y luego se toman las subsecuentes en intervalos de <span class="math inline">\(k\)</span>.</p></li>
-<li><p>Por ejemplo, si <span class="math inline">\(k=15\)</span> y la primera unidad que se extrae, al azar, es la número 13, entonces las subsecuentes serán las 28, la 43, 58, etc.</p>
+<li><p>Suponga <span class="math inline">N</span> unidades de la población que se numeran de 1 a <span class="math inline">N</span> en cierto orden, para elegir una muestra de <span class="math inline">n</span> unidades se toma una unidad al azar entre las <span class="math inline">k</span> primeras y luego se toman las subsecuentes en intervalos de <span class="math inline">k</span>.</p></li>
+<li><p>Por ejemplo, si <span class="math inline">k=15</span> y la primera unidad que se extrae, al azar, es la número 13, entonces las subsecuentes serán las 28, la 43, 58, etc.</p>
 <ul>
-<li><span class="math display">\[k = \frac{N}{n}\]</span></li>
+<li><span class="math display">k = \frac{N}{n}</span></li>
 </ul></li>
 <li><p>La selección de la primera unidad determina toda la muestra.</p></li>
 </ul>
@@ -853,7 +923,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <ul>
 <li>Puede ahorrar mucho tiempo.</li>
 </ul></li>
-<li>Estratifica la población en 𝑛 estratos, lo que lo hace técnicamente más preciso que el aleatorio simple.</li>
+<li>Estratifica la población en <span class="math inline">n</span> estratos, lo que lo hace, en ocasiones, técnicamente más preciso que el aleatorio simple.</li>
 <li>Esto también se puede considerar como un conglomerado.
 <ul>
 <li>Tema que se aborda adelante.</li>
@@ -897,14 +967,14 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <li>Personas que viven en la misma zona geográfica tienen ingresos económicos similares.</li>
 <li>La cantidad de helados vendidos este año se relaciona más con la del año pasado que con la de hace 10 años.</li>
 </ul></li>
-<li>En este caso, es mejor estratificar que hacer el MAS. No hay consenso entre si el muestreo sistemático es superior al estratificado.</li>
+<li>En este caso, es mejor estratificar que hacer el MAS. No hay consenso sobre si el muestreo sistemático es superior al estratificado.</li>
 </ul>
 </section>
 <section class="slide level2 bloques">
 <h2>Muestreo aleatorio sistemático</h2>
 <ul>
-<li>En general <span class="math inline">\(N\)</span> no es múltiplo entero de <span class="math inline">\(k\)</span>, lo que produce que diferentes muestras sistemáticas de la misma población finita puedan tener tamaños de muestra diferentes.</li>
-<li>Por ejemplo, con <span class="math inline">\(N = 23\)</span> y <span class="math inline">\(k = 5\)</span>, las primeras muestras tienen <span class="math inline">\(n=5\)</span> y las últimas dos <span class="math inline">\(n=4\)</span>. Esta perturbación se considera despreciable si <span class="math inline">\(n \ge 50\)</span>.</li>
+<li>En general <span class="math inline">N</span> no es múltiplo entero de <span class="math inline">k</span>, lo que produce que diferentes muestras sistemáticas de la misma población finita puedan tener tamaños de muestra diferentes.</li>
+<li>Por ejemplo, con <span class="math inline">N = 23</span> y <span class="math inline">k = 5</span>, las primeras muestras tienen <span class="math inline">n=5</span> y las últimas dos <span class="math inline">n=4</span>. Esta perturbación se considera despreciable si <span class="math inline">n \ge 50</span>.</li>
 </ul>
 </section>
 <section class="slide level2 bloques">
@@ -960,7 +1030,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <td>362.50</td>
 <td>33</td>
 <td>420.00</td>
-<td>78</td>
+<td>48</td>
 <td>225.50</td>
 </tr>
 <tr class="even">
@@ -970,7 +1040,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <td>306.90</td>
 <td>34</td>
 <td>241.25</td>
-<td>79</td>
+<td>49</td>
 <td>312.00</td>
 </tr>
 <tr class="odd">
@@ -1131,7 +1201,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <section class="slide level2 bloques">
 <h2>Muestreo por conglomerados</h2>
 <ul>
-<li><span class="hi">Una etapa</span> suele usarse cuando el conglomerado no es muy grande (o no es caro) medir a todos los elementos.</li>
+<li><span class="hi">Una etapa</span> suele usarse cuando el conglomerado no es muy grande, o no resulta costoso medir a todos los elementos.</li>
 <li><span class="hi">Dos etapas</span> (o más) es más eficiente en costo y manejo de datos en conglomerados grandes.</li>
 <li>A partir de tres etapas se conocen como muestreo <span class="hi">polietápico</span>.</li>
 </ul>
@@ -1270,8 +1340,8 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <ul>
 <li>A menudo son rechazados o criticados porque no tienen los <strong>fundamentos estadísticos</strong> de los <span class="hi">métodos probabilísticos</span>.
 <ul>
-<li>No obstante, los métodos probabilísticos no son infalibles y pueden tener una tasa de éxito típicamente muy pobre.</li>
-<li>Por ejemplo, entrevista que pregunte sobre temas sensibles (salario, sexualidad, opiniones religiosas).</li>
+<li>No obstante, los métodos probabilísticos no son infalibles y pueden tener una tasa de éxito típicamente muy pobre en algunos casos particulares.</li>
+<li>Por ejemplo, una entrevista que pregunte sobre temas sensibles (salario, sexualidad, opiniones religiosas). O bien, que al azar se quiera muestrar la percepción de la calidad educativa de la población indígena en la UCR, tendría una tasa de éxito muy baja, pues esa población es relativamente escasa.</li>
 </ul></li>
 </ul>
 </section>
@@ -1298,7 +1368,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <li>No hay un patrón definido para la adquisición de los elementos.
 <ul>
 <li>Por ejemplo, al realizar una encuesta de preferencia de consumo, para un curso de la universidad, se le envía a compañeros y amigos para que la completen, pues se sabe que ayudarán a llenarla.</li>
-<li>La principal desventaja es que el sesgo introducido puede ser muy grande. Si sus amigos son un nivel socioeconómico particularmente alto, le puede hacer pensar que muchas personas van a estar dispuestas a comprar un nuevo producto.</li>
+<li>La principal desventaja es que el sesgo introducido puede ser muy grande. Si sus amigos son un nivel socioeconómico particularmente alto, le puede hacer pensar que muchas personas van a estar dispuestas a comprar un nuevo producto por un precio irreal.</li>
 </ul></li>
 </ul>
 </section>
@@ -1328,6 +1398,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 <li>Siempre empieza con la persona investigadora contactando 1 o 2 personas que cumplen con los criterios y estas a su vez lo ponen en contacto con más personas que cumplen también los criterios.
 <ul>
 <li>Ejemplo: percepciones éticas en la comunidad migrante taiwanesa en Costa Rica.</li>
+<li>Otro ejemplo: percepción de la calidad de la comida gluten free en las sodas de la UCR.</li>
 </ul></li>
 </ul>
 </section>
@@ -1343,61 +1414,15 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </section></section>
 <section>
 <section class="title-slide slide level1 center">
-<h1>Estimación del tamaño de muestra <br> Repaso para II-1123 Estadística para Ingeniería Industrial II</h1>
+<h1>Estimación del tamaño de muestra <br> Algunos consejos a tomar en cuenta</h1>
 
 </section>
 <section class="slide level2 bloques">
 <h2>Contexto</h2>
 <ul>
-<li>Al planear un muestreo, siempre se alcanza una etapa donde hay que tomar una decisión respecto al tamaño de la muestra. Esta es una decisión importante.</li>
-<li>Una muestra demasiado grande implica un despilfarro de recursos y una muy pequeña disminuye la calidad de los resultados.</li>
-</ul>
-</section>
-<section class="slide level2 bloques">
-<h2>Tamaño de muestra</h2>
-<ul>
-<li>Este componente no deja de ser un repaso, pues el tema de tamaño de muestra se abordó en el curso anterior.</li>
-<li>Aquí se detallan algunas diferencias o consideraciones que se deben tener según el tipo de muestreo.</li>
-<li>No olvide que el tamaño de muestra también puede obtenerse a partir de <span class="hi">potencia estadística</span>.</li>
-<li>Con estas fórmulas podemos estar seguros con un <span class="math inline">\((1-\alpha)\)</span> de confianza que el error <span class="math inline">\(|\bar{x}-\mu|\)</span> no va a exceder el valor <span class="math inline">\(e\)</span>.</li>
-</ul>
-</section>
-<section class="slide level2 bloques">
-<h2>Tamaño de muestra</h2>
-<div class="columns">
-<div class="column" style="width:33%;">
-<h3>Para variables</h3>
-<p><span class="math display">\[n=\left(\frac{z_{\alpha/2}\cdot \sigma}{e}\right)^2\]</span></p>
-</div><div class="column" style="width:33%;">
-<h3>Para atributos</h3>
-<p><span class="math display">\[n=\left(\frac{z_{\alpha/2}}{e}\right)^2 \cdot p \cdot q\]</span></p>
-</div><div class="column" style="width:33%;">
-<h3>Factor de corrección por población finita</h3>
-<p><span class="math display">\[n=\frac{n_o}{1+\frac{n_o}{N}}\]</span></p>
-<p>La fórmula con el factor de corrección para población finita incluido es:</p>
-<p><span class="math display">\[n = \frac{z_{\alpha/2}^2 \cdot \sigma^2 \cdot N}{e^2\cdot (N-1)+z_{\alpha/2}^2\cdot \sigma^2}\]</span></p>
-</div></div>
-</section>
-<section class="slide level2 bloques">
-<h2>Tamaño de muestra</h2>
-<ul>
-<li><p>El cálculo de <span class="math inline">\(n\)</span> debe dar un resultado <span class="hi">ADIMENSIONAL</span>, por lo que “las unidades” de <span class="math inline">\(\sigma\)</span> y <span class="math inline">\(e\)</span> deben estar en la misma dimensión.</p></li>
-<li><p>Naturalmente, en el caso de proporciones <span class="math inline">\(p\)</span> y <span class="math inline">\(e\)</span> deben estar en unidades de proporciones (porcentajes).</p></li>
-<li><p><span class="hi">¿Qué es <span class="math inline">\(e\)</span>?</span> y <span class="hi">¿cómo escojo <span class="math inline">\(\alpha\)</span></span></p>
-<ul>
-<li>Es el máximo error permitido por la persona investigadora que tiene un IMPACTO sobre el contexto en el que se enmarca el muestreo. Lo mismo ocurre con <span class="math inline">\(\alpha\)</span>, depende del contexto. Puede encontrar más detalle en esta <a href="https://stevenggoni.github.io/infografias/Comprendiendo%20el%20valor%20P.pdf" target="_blank">infografía</a>.</li>
-</ul></li>
-</ul>
-</section>
-<section class="slide level2 bloques">
-<h2>Tamaño de muestra</h2>
-<ul>
-<li><span class="hi">¿De dónde saco <span class="math inline">\(\sigma\)</span>?</span>
-<ul>
-<li>Fuente secundaria: Existen datos históricos</li>
-<li>Fuente primaria: Hay que recolectarla con un premuestreo, que puede ser: observación, experimento o encuesta.</li>
-</ul></li>
-<li>Todo tamaño de muestra se debe [redondear] a un número entero. La norma indica que este redondeo siempre debe ser hacia el <span class="hi">entero superior más próximo</span>.</li>
+<li><p>Al planear un muestreo, siempre se alcanza una etapa donde hay que tomar una decisión respecto al tamaño de la muestra. Esta es una decisión importante.</p></li>
+<li><p>Una muestra demasiado grande implica un despilfarro de recursos y una muy pequeña disminuye la calidad de los resultados.</p></li>
+<li><p>Formas específicas para calcular el tamaño de muestra se van a tratar en cursos posteriores.</p></li>
 </ul>
 </section>
 <section class="slide level2 bloques">
@@ -1414,7 +1439,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
 </div></div>
 </section>
 <section class="slide level2 center">
-<h2>Fundamentos de muestreo y manejo de datos <br> II-1120 Estadística para Ingeniería Industrial I <br> II-1123 Estadística para Ingeniería Industrial II (transición)</h2>
+<h2>Fundamentos de muestreo y manejo de datos <br> II-1120 Estadística para Ingeniería Industrial I</h2>
 <h3 class="subtitle">Gracias por su atención <br> Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garciagoni@ucr.ac.cr</a></h3>
 <h3>Dudas o correcciones requeridas pueden solicitarse al correo</h3>
 
@@ -1547,7 +1572,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
         autoPlayMedia: null,
 
         // Global override for preloading lazy-loaded iframes (null/true/false)
-        preloadIframes: null,
+        preloadIframes: true,
 
         // Number of milliseconds between automatically proceeding to the
         // next slide, disabled when set to 0, this value can be overwritten
@@ -1609,7 +1634,7 @@ Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garc
         margin: 5.0e-2,
 
         math: {
-          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          mathjax: '',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
