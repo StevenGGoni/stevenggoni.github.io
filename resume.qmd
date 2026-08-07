@@ -6,11 +6,11 @@ format:
 cvfooter:
   left: "https://stevenggoni.github.io/"
   right: "https://github.com/StevenGGoni"
-cvcolor: 331114 #without `#`
+cvcolor: 161A21 #without `#`
 bgcolor: 9BA1AB
-cvfont: raleway #texlive fonts like raleway,fetamont,gillius,comfortaa
+cvfont: fetamont #texlive fonts like raleway,fetamont,gillius,comfortaa
 cvmeta:
-  - title: Estado
+  - title: Cargo
     left: Docente e investigador para la EII de la UCR
     right: San José, Costa Rica
   - title: Campo
@@ -128,7 +128,7 @@ tibble::tribble(
     "Diseño y ejecución de instrumentos de medición (encuestas y grupos focales)"),
   
   "Asistente de cursos", "UCR - Escuela de Ingeniería Industrial", "Ago. 2017 - Dic. 2018", 
-  c("Curso Ingeniería de Manufactura", 
+  c("Curso Ingeniería de manufactura", 
     "Curso Investigación de operaciones avanzada", 
     "Curso Diseño de experimentos básico",
     "Curso Distribución y localización de instalaciones")
@@ -197,7 +197,7 @@ tibble::tribble(
 ```
 
 
-# Charlas
+# Charlas y congresos
 
 ```{r }
 #| label: oral
