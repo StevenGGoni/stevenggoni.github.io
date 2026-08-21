@@ -275,7 +275,7 @@ Es el error que se comete cuando el investigador NO rechaza la hipótesis nula, 
 
 * Por ejemplo:
 
-  * El valor de $\bar{ximg}$ del estadístico $\bar{X}$, que se calcula a partir de una muestra de tamaño $n$, es una estimación puntual del parámetro de la población $\mu$.
+  * El valor de $\bar{x}$ del estadístico $\bar{X}$, que se calcula a partir de una muestra de tamaño $n$, es una estimación puntual del parámetro de la población $\mu$.
 
 ## Los estimadores deben... {.bloques}
 
@@ -337,4 +337,148 @@ Esto es para mención, el detalle necesita demostraciones matemáticas
 
 * Un amplio intervalo de confianza transmite el mensaje de que existe gran cantidad de incertidumbre sobre el valor que se está estimando.
 
+## Estimación por intervalos {.bloques}
 
+:::::: {.columns}
+
+::: {.column}
+
+<iframe 
+src="https://stevenggoni.github.io/interactivos/IC-embed.html?dist=normal"
+width="100%" 
+height="620" 
+  style="border: 1px solid #33111422; border-radius: 8px; background-color: #F1F5F5; overflow: hidden;"
+  frameborder="0"
+  scrolling="no">
+</iframe>
+
+:::
+
+::::::
+
+## Estimación por intervalos {.bloques}
+
+* Del TLC recordamos que: 
+
+  * La variabilidad se expresa como $\frac{s}{\sqrt{n}}$, y a esto lo vamos a llamar Error Estándar, este es un estimador de la precisión. 
+  
+  * Además, $z = \frac{x-\mu}{\frac{\sigma}{\sqrt{n}}}$
+  
+## Estimación por intervalos {.bloques}
+
+:::::: {.columns}
+
+::: {.column}
+
+$$ P \left( -z_{\frac{\alpha}{2}} < \frac{\bar{x} - \mu}{\frac{\sigma}{\sqrt{n}}} < z_{\frac{\alpha}{2}} \right) = 1 - \alpha $$
+
+$$ \Rightarrow -z_{\frac{\alpha}{2}} \cdot \frac{\sigma}{\sqrt{n}} < \bar{x} - \mu < z_{\frac{\alpha}{2}} \cdot \frac{\sigma}{\sqrt{n}} $$
+
+$$ \Rightarrow -\bar{x} - z_{\frac{\alpha}{2}} \cdot \frac{\sigma}{\sqrt{n}} < -\mu < -\bar{x} + z_{\frac{\alpha}{2}} \cdot \frac{\sigma}{\sqrt{n}} $$
+
+$$ \Rightarrow \bar{x} - z_{\frac{\alpha}{2}} \cdot \frac{\sigma}{\sqrt{n}} < \mu < \bar{x} + z_{\frac{\alpha}{2}} \cdot \frac{\sigma}{\sqrt{n}} $$
+
+:::
+
+::::::
+
+## ¿Cómo se interpreta? {.bloques}
+
+* La interpretación es simple, pero no hay que confundirla con otros intervalos:
+
+  * El intervalo observado contiene el valor verdadero del parámetro, por ejemplo $\mu$, con una confianza de $1-\alpha$.
+  
+* [NO ES CORRECTO]{.hi} decir que: 
+  * El parámetro verdadero, por ejemplo $\mu$ se encuentra dentro del intervalo con un $1-\alpha$ de probabilidad.
+
+* Reflexione: 
+  * En este enfoque, se trata al parámetro como una variable aleatoria.
+  * En el enfoque correcto, la variable aleatoria son los intervalos generados. 
+
+## ¿Cómo se interpreta? {.bloques}
+
+:::::: {.columns}
+
+::: {.column}
+
+* ¿Es lógico no? Es natural pensar que el valor verdadero es siempre FIJO, lo que cambia es la estimación de los intervalos porque dependen de una muestra. 
+
+* Así se muestra en la imagen adjunta (y en la aplicación anterior), lo que cambia es el intervalo, no el parámetro.
+
+![](img/IC.svg)
+
+:::
+
+::::::
+
+## ¿Cómo se interpreta? {.bloques}
+
+:::::: {.columns}
+
+::: {.column}
+
+* Es lo mismo que jugar “*reverse basketball*”, la bola está fija (parámetro), lo que cambia es el aro (Intervalo).
+
+* Que aunque sea del mismo tamaño, varía la “precisión” (EE) del lanzador.  
+
+* Ver video
+
+:::
+
+::: {.column .img-fit width="40%"}
+
+{{< video img/reverse_basketball.mp4 height="710">}}
+
+:::
+
+::::::
+
+## ¿Cómo se interpreta? {.bloques}
+
+:::::: {.columns}
+
+::: {.column}
+
+* Una analogía menos peligrosa, para intentar en casa, es este juego para niños. 
+
+* Las barras fijas, representan el parámetro y los aros representan los intervalos de confianza. 
+
+
+:::
+
+::: {.column .img-fit}
+
+![](img/juego_aros.jpeg)
+
+:::
+
+::::::
+
+## Pruebas de hipótesis {.center}
+
+## Pruebas de hipótesis {.bloques}
+
+* Muchos problemas en ingeniería requieren que se decida sobre cual de dos afirmaciones sobre un parámetro es verdades. Estas afirmaciones se denominan [hipótesis]{.hi} y el proceso para la toma de decisiones se conoce como [prueba de hipótesis]{.hi}. 
+
+* *Una hipótesis estadística es una declaración sobre los parámetros de una o más poblaciones.*
+
+## Pruebas de hipótesis {.bloques}
+
+* Esta declaración se asume como inicialmente cierta. Y se busca evidencia en contra de dicha afirmación.
+
+* Es por eso que el resultado de la prueba de hipótesis es: 
+
+  * Tengo o no tengo evidencia suficiente en contra de dicha afirmación. Por tanto se rechaza o no se rechaza.
+  * [Nunca se acepta.]{.ul}
+
+## Pruebas de hipótesis e Intervalos de confianza {.bloques}
+
+* Aunque son dos temas diferentes, se van a abordar de manera simultánea. Pues, [en este contexto]{.hi} se necesita de un intervalo de confianza para dar respuesta a la prueba de hipótesis. 
+
+* Dicho de otra forma, puede haber intervalo de confianza sin prueba de hipótesis, pero no prueba de hipótesis sin intervalo de confianza. 
+
+* Por ello, es que se esta clase se aborda desde la prueba de hipótesis, ya que simultáneamente se obtendrá un intervalo de confianza. 
+
+* En este contexto (en este marco del curso se enseñará la dualidad entre ambos, no es un requisito universal):
+  * Toda prueba de hipótesis, involucra un intervalo de confianza.
+  * Los intervalos de confianza no requieren prueba de hipótesis.
