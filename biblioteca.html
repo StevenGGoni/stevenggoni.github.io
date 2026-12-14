@@ -416,7 +416,14 @@ Cargando catálogo…
   .card img { width: 100%; height: 220px; object-fit: contain; background: #f8fafc; border-radius: 4px; }
   .title { font-weight: 700; font-size: 0.98rem; color: #263247; }
   .meta { font-size: 0.85rem; color: #475569; }
-  .badge { align-self: flex-start; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: #e2e8f0; font-weight: 600; }
+  .badge { align-self: flex-start; font-size: 0.78rem; padding: 0.25rem 0.7rem; border-radius: 999px; background: #e2e8f0; color: #1e293b; font-weight: 600; }
+
+  /* Colores por estado de lectura */
+  .estado-pendiente { background: #d9ebfc; color: #005a9e; }
+  .estado-leyendo   { background: #cef0d4; color: #1e6b2b; }
+  .estado-leido     { background: #fbe7b2; color: #7a4f01; }
+  .estado-abandonado{ background: #f8c6cd; color: #991b1b; }
+  .estado-prestado  { background: #a4262c; color: #ffffff; }
 </style>
 <script>
   let libros = [];
@@ -425,9 +432,24 @@ Cargando catálogo…
   const catalogo = document.getElementById('catalogo');
   const contador = document.getElementById('contador');
 
+  function claseEstado(estado) {
+    if (!estado) return '';
+    const normalizado = estado
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+    return `estado-${normalizado}`;
+  }
+
   async function cargarLibros() {
     const resp = await fetch('./libros.json?t=' + Date.now());
     libros = await resp.json();
+
+    // Ordenar alfabéticamente por título en español
+    libros.sort((a, b) =>
+      (a.titulo || '').trim().localeCompare((b.titulo || '').trim(), 'es', { sensitivity: 'base' })
+    );
 
     const estados = [...new Set(libros.map(l => l.estado).filter(Boolean))];
     estados.forEach(est => {
@@ -460,7 +482,7 @@ Cargando catálogo…
         <div class="title">${l.titulo || 'Sin título'}</div>
         <div class="meta">${l.autor || 'Autor desconocido'} ${l.anio ? `(${l.anio})` : ''}</div>
         ${l.isbn ? `<div class="meta">ISBN: ${l.isbn}</div>` : ''}
-        ${l.estado ? `<span class="badge">${l.estado}</span>` : ''}
+        ${l.estado ? `<span class="badge ${claseEstado(l.estado)}">${l.estado}</span>` : ''}
       </article>
     `).join('');
   }
