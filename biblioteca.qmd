@@ -1,0 +1,78 @@
+---
+title: "Biblioteca personal"
+page-layout: full
+---
+
+<div class="controls">
+  <input type="search" id="buscador" placeholder="Buscar por título, autor o ISBN..." />
+  <select id="filtroEstado">
+    <option value="">Todos los estados</option>
+  </select>
+</div>
+<div class="stats" id="contador">Cargando catálogo...</div>
+<div class="grid" id="catalogo"></div>
+
+<style>
+  .controls { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  #buscador, #filtroEstado { padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+  #buscador { flex: 1; min-width: 220px; }
+  .stats { font-size: 0.9rem; color: #475569; margin-bottom: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
+  .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .card img { width: 100%; height: 220px; object-fit: contain; background: #f8fafc; border-radius: 4px; }
+  .title { font-weight: 700; font-size: 0.98rem; color: #263247; }
+  .meta { font-size: 0.85rem; color: #475569; }
+  .badge { align-self: flex-start; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: #e2e8f0; font-weight: 600; }
+</style>
+
+<script>
+  let libros = [];
+  const buscador = document.getElementById('buscador');
+  const filtroEstado = document.getElementById('filtroEstado');
+  const catalogo = document.getElementById('catalogo');
+  const contador = document.getElementById('contador');
+
+  async function cargarLibros() {
+    const resp = await fetch('./libros.json?t=' + Date.now());
+    libros = await resp.json();
+
+    const estados = [...new Set(libros.map(l => l.estado).filter(Boolean))];
+    estados.forEach(est => {
+      const opt = document.createElement('option');
+      opt.value = est;
+      opt.textContent = est;
+      filtroEstado.appendChild(opt);
+    });
+
+    renderizar();
+  }
+
+  function renderizar() {
+    const q = buscador.value.toLowerCase().trim();
+    const est = filtroEstado.value;
+
+    const filtrados = libros.filter(l => {
+      const coincideTexto = !q ||
+        (l.titulo || '').toLowerCase().includes(q) ||
+        (l.autor || '').toLowerCase().includes(q) ||
+        (l.isbn || '').toLowerCase().includes(q);
+      const coincideEstado = !est || l.estado === est;
+      return coincideTexto && coincideEstado;
+    });
+
+    contador.textContent = `Mostrando ${filtrados.length} de ${libros.length} libros`;
+    catalogo.innerHTML = filtrados.map(l => `
+      <article class="card">
+        ${l.portada ? `<img src="${l.portada.replace('http://', 'https://')}" alt="Portada" loading="lazy">` : ''}
+        <div class="title">${l.titulo || 'Sin título'}</div>
+        <div class="meta">${l.autor || 'Autor desconocido'} ${l.anio ? `(${l.anio})` : ''}</div>
+        ${l.isbn ? `<div class="meta">ISBN: ${l.isbn}</div>` : ''}
+        ${l.estado ? `<span class="badge">${l.estado}</span>` : ''}
+      </article>
+    `).join('');
+  }
+
+  buscador.addEventListener('input', renderizar);
+  filtroEstado.addEventListener('change', renderizar);
+  cargarLibros();
+</script>
