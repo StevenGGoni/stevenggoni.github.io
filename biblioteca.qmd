@@ -4,7 +4,7 @@ page-layout: full
 ---
 
 <div class="controls">
-  <input type="search" id="buscador" placeholder="Buscar por título, autor o ISBN..." />
+  <input type="search" id="buscador" placeholder="Buscar por título o autor..." />
   <select id="filtroEstado">
     <option value="">Todos los estados</option>
   </select>
