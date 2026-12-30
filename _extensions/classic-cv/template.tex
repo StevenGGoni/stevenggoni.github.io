@@ -59,11 +59,11 @@
 %	PAGE LAYOUT  DEFINITIONS
 %----------------------------------------------------------------------------------------
 \usepackage[a4paper]{geometry}		
-\geometry{top=1.25cm, bottom=-.1cm, left=1.5cm, right=1.5cm} 	
+\geometry{top=1.25cm, bottom=1.8cm, left=1.5cm, right=1.5cm} 	
 
 \usepackage{fancyhdr}				
 \pagestyle{fancy}
-\usepackage[colorlinks, allcolors=sectcol]{hyperref}
+\usepackage{hyperref}
 %less space between header and content
 \setlength{\headheight}{-5pt}		
 
@@ -103,7 +103,11 @@
 \definecolor{sectcol}{HTML}{$cvcolor$}
 
 %dark background color
-\definecolor{bgcol}{RGB}{110,110,110}
+\definecolor{bgcol}{HTML}{$bgcolor$}
+
+%link color
+\definecolor{linkcol}{HTML}{2B4C7E}
+\hypersetup{colorlinks=true, allcolors=linkcol}
 
 %light background / accent color
 \definecolor{softcol}{RGB}{225,225,225}
@@ -127,8 +131,12 @@
 %remove botttom header line
 \renewcommand{\footrulewidth}{0pt}	  	
 
-%remove pagenum
-\renewcommand{\thepage}{}	
+%footer on every page + page number
+\renewcommand{\thepage}{\arabic{page}}
+\setlength{\footskip}{0.8cm}
+\fancyfoot[L]{}
+\fancyfoot[C]{\footnotesize $cvfooter.left$ \ \textbullet\ \ $cvfooter.right$}
+\fancyfoot[R]{\footnotesize\textcolor{bgcol}{\thepage}}
 
 %remove section num		
 \renewcommand{\thesection}{}			
@@ -169,14 +177,14 @@
 {
 
 \begin{tabular*}{1\textwidth}{p{13.6cm}  x{3.9cm}}
-	\textbf{#2} - \textcolor{bgcol}{#3} &   \vspace{2.5pt}\textcolor{sectcol}{#1}
+	\textbf{#2}\ifthenelse{\isempty{#3}}{}{ - \textcolor{bgcol}{#3}} &   \vspace{2.5pt}\textcolor{sectcol}{#1}
 \end{tabular*}
 
 \vspace{-8pt}
 \textcolor{softcol}{\hrule}
 \vspace{6pt}
 \foreach \desc in {#4}{
-	*  \desc\\[3pt]
+	\textbullet\ \ \desc\\[3pt]
 }
 	
 \vspace{3pt}
@@ -203,8 +211,8 @@
 %----------------------------------------------------------------------------------------
 \vspace{-8pt}
 \begin{center}
-	\HUGE \textsc{$author$} \textcolor{sectcol}{\rule[-1mm]{1mm}{0.9cm}} \textsc{Currículum}\\[2pt]
-	\small $title$
+	\HUGE \textbf{$author$} \textcolor{sectcol}{\rule[-1mm]{1mm}{0.9cm}} \textbf{Currículum}\\[2pt]
+	\small \textbf{$title$}
 \end{center}
 
 \vspace{6pt}
@@ -225,12 +233,6 @@ $endfor$
 \vspace{-6pt}
 $body$
 
-%--------------------------------------------------------------------------------------------------
-%	ARTIFICIAL FOOTER (fancy footer cannot exceed linewidth) 
-%--------------------------------------------------------------------------------------------------
 
-\null
-\vspace*{\fill}
-\hspace{-0.25\linewidth}\colorbox{white}{\makebox[1.5\linewidth][c]{\mystrut  \textnormal{\textcolor{sectcol}{$cvfooter.left$}  *  \textcolor{sectcol}{$cvfooter.right$}}}}
 
 \end{document}
