@@ -6,24 +6,27 @@
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.38">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Steven García Goñi steven.garciagoni@ucr.ac.cr">
   <title>Diseño factorial completo 2^k</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -32,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-00ad5a49dff614330cd349bcec985ec3.css">
   <link rel="stylesheet" href="custom.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -147,7 +150,7 @@
 
   <script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
 
-  <script src="site_libs/plotly-binding-4.12.0/plotly.js"></script>
+  <script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
 
   <script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
 
@@ -173,12 +176,12 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garciagoni@ucr.ac.cr</a> 
+Steven García Goñi<br><a href="mailto:steven.garciagoni@ucr.ac.cr">steven.garciagoni@ucr.ac.cr</a>
 </div>
 </div>
 </div>
 
-  <p class="date">21 de agosto de 2026</p>
+  <p class="date">30 de diciembre de 2026</p>
 </section>
 <section class="slide level2 bloques">
 <h2>Agenda</h2>
@@ -571,8 +574,8 @@ Réplica
 </div><div class="column">
 <div class="cell">
 <div class="cell-output-display">
-<div id="htmlwidget-179c53207d648733c316" style="width:850px;height:670px;" class="plotly html-widget"></div>
-<script type="application/json" data-for="htmlwidget-179c53207d648733c316">{"x":{"data":[{"x":[-1,1,1,-1,-1],"y":[-1,-1,1,1,-1],"text":["x: -1<br />y: -1","x:  1<br />y: -1","x:  1<br />y:  1","x: -1<br />y:  1","x: -1<br />y: -1"],"type":"scatter","mode":"lines","line":{"width":3.7795275590551185,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,1,-1,1],"y":[-1,-1,1,1],"text":["A: -1<br />B: -1","A:  1<br />B: -1","A: -1<br />B:  1","A:  1<br />B:  1"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,0,0,1)","opacity":1,"size":11.338582677165356,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,1,-1,1],"y":[-1.3500000000000001,-1.3500000000000001,1.3,1.3],"text":["(1) = 26.67<br />(28 + 25 + 27)/3","a = 33.33<br />(36 + 32 + 32)/3","b = 20<br />(18 + 19 + 23)/3","ab = 30<br />(31 + 30 + 29)/3"],"hovertext":["A: -1<br />y_pos: -1.35<br />Label: (1) = 26.67<br />(28 + 25 + 27)/3","A:  1<br />y_pos: -1.35<br />Label: a = 33.33<br />(36 + 32 + 32)/3","A: -1<br />y_pos:  1.30<br />Label: b = 20<br />(18 + 19 + 23)/3","A:  1<br />y_pos:  1.30<br />Label: ab = 30<br />(31 + 30 + 29)/3"],"textfont":{"size":26.45669291338583,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1],"y":[-1,-1.1000000000000001],"text":"x: -1<br />xend: -1<br />y: -1<br />yend: -1.1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1,1],"y":[-1,-1.1000000000000001],"text":"x: 1<br />xend: 1<br />y: -1<br />yend: -1.1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1.1000000000000001],"y":[-1.1000000000000001],"text":"-","hovertext":"x: -1.1<br />y: -1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1.1000000000000001],"y":[-1.1000000000000001],"text":"+","hovertext":"x: 1.1<br />y: -1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1.1000000000000001],"y":[-1,-1],"text":"x: -1<br />xend: -1.1<br />y: -1<br />yend: -1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1.1000000000000001],"y":[1,1],"text":"x: -1<br />xend: -1.1<br />y: 1<br />yend: 1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1.1000000000000001],"y":[1.1000000000000001],"text":"-","hovertext":"x: -1.1<br />y: 1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1.1000000000000001],"y":[1.1000000000000001],"text":"+","hovertext":"x: 1.1<br />y: 1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":10.958904109589042,"l":10.958904109589042},"plot_bgcolor":"#F1F5F5","paper_bgcolor":"#F1F5F5","font":{"color":"rgba(0,0,0,1)","family":"","size":30},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-1.2100000000000002,1.2100000000000002],"tickmode":"array","ticktext":["-1.0","-0.5","0.0","0.5","1.0"],"tickvals":[-1,-0.5,0,0.5,0.99999999999999978],"categoryorder":"array","categoryarray":["-1.0","-0.5","0.0","0.5","1.0"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":false,"tickfont":{"color":null,"family":null,"size":25},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":null,"family":null,"size":30}},"scaleanchor":"y","scaleratio":1,"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-1.4825000000000002,1.4325000000000001],"tickmode":"array","ticktext":["-1.0","-0.5","0.0","0.5","1.0"],"tickvals":[-1,-0.5,0,0.5,0.99999999999999978],"categoryorder":"array","categoryarray":["-1.0","-0.5","0.0","0.5","1.0"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":false,"tickfont":{"color":null,"family":null,"size":25},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":null,"family":null,"size":30}},"scaleanchor":"x","scaleratio":1,"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"#F1F5F5","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":25},"title":{"font":{"size":30}}},"hovermode":"closest","width":850,"height":670,"barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"6b305f7c3531":{"x":{},"y":{},"type":"scatter"},"6b303b7260fd":{"x":{},"y":{}},"6b301c252945":{"x":{},"y":{},"label":{}},"6b30404b1177":{"x":{},"xend":{},"y":{},"yend":{}},"6b3026e528b5":{"x":{},"xend":{},"y":{},"yend":{}},"6b3062d981":{"x":{},"y":{}},"6b301efd680f":{"x":{},"y":{}},"6b30787a2bc2":{"x":{},"xend":{},"y":{},"yend":{}},"6b302e0635d6":{"x":{},"xend":{},"y":{},"yend":{}},"6b309c1465b":{"x":{},"y":{}},"6b30382a39dd":{"x":{},"y":{}}},"cur_data":"6b305f7c3531","visdat":{"6b305f7c3531":["function (y) ","x"],"6b303b7260fd":["function (y) ","x"],"6b301c252945":["function (y) ","x"],"6b30404b1177":["function (y) ","x"],"6b3026e528b5":["function (y) ","x"],"6b3062d981":["function (y) ","x"],"6b301efd680f":["function (y) ","x"],"6b30787a2bc2":["function (y) ","x"],"6b302e0635d6":["function (y) ","x"],"6b309c1465b":["function (y) ","x"],"6b30382a39dd":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-5455090453d567bc7dc4" style="width:850px;height:670px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-5455090453d567bc7dc4">{"x":{"data":[{"x":[-1,1,1,-1,-1],"y":[-1,-1,1,1,-1],"text":["x: -1<br />y: -1","x:  1<br />y: -1","x:  1<br />y:  1","x: -1<br />y:  1","x: -1<br />y: -1"],"type":"scatter","mode":"lines","line":{"width":3.7795275590551185,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,1,-1,1],"y":[-1,-1,1,1],"text":["A: -1<br />B: -1","A:  1<br />B: -1","A: -1<br />B:  1","A:  1<br />B:  1"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,0,0,1)","opacity":1,"size":11.338582677165356,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,1,-1,1],"y":[-1.3500000000000001,-1.3500000000000001,1.3,1.3],"text":["(1) = 26.67<br />(28 + 25 + 27)/3","a = 33.33<br />(36 + 32 + 32)/3","b = 20<br />(18 + 19 + 23)/3","ab = 30<br />(31 + 30 + 29)/3"],"hovertext":["A: -1<br />y_pos: -1.35<br />Label: (1) = 26.67<br />(28 + 25 + 27)/3","A:  1<br />y_pos: -1.35<br />Label: a = 33.33<br />(36 + 32 + 32)/3","A: -1<br />y_pos:  1.30<br />Label: b = 20<br />(18 + 19 + 23)/3","A:  1<br />y_pos:  1.30<br />Label: ab = 30<br />(31 + 30 + 29)/3"],"textfont":{"size":26.45669291338583,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1],"y":[-1,-1.1000000000000001],"text":"x: -1<br />xend: -1<br />y: -1<br />yend: -1.1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1,1],"y":[-1,-1.1000000000000001],"text":"x: 1<br />xend: 1<br />y: -1<br />yend: -1.1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1.1000000000000001],"y":[-1.1000000000000001],"text":"-","hovertext":"x: -1.1<br />y: -1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1.1000000000000001],"y":[-1.1000000000000001],"text":"+","hovertext":"x: 1.1<br />y: -1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1.1000000000000001],"y":[-1,-1],"text":"x: -1<br />xend: -1.1<br />y: -1<br />yend: -1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1.1000000000000001],"y":[1,1],"text":"x: -1<br />xend: -1.1<br />y: 1<br />yend: 1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1.1000000000000001],"y":[1.1000000000000001],"text":"-","hovertext":"x: -1.1<br />y: 1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1.1000000000000001],"y":[1.1000000000000001],"text":"+","hovertext":"x: 1.1<br />y: 1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":10.958904109589042,"l":10.958904109589042},"plot_bgcolor":"#F1F5F5","paper_bgcolor":"#F1F5F5","font":{"color":"rgba(0,0,0,1)","family":"","size":30},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-1.2100000000000002,1.2100000000000002],"tickmode":"array","ticktext":["-1.0","-0.5","0.0","0.5","1.0"],"tickvals":[-1,-0.5,0,0.5,0.99999999999999978],"categoryorder":"array","categoryarray":["-1.0","-0.5","0.0","0.5","1.0"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":false,"tickfont":{"color":null,"family":null,"size":25},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":null,"family":null,"size":30}},"scaleanchor":"y","scaleratio":1,"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-1.4825000000000002,1.4325000000000001],"tickmode":"array","ticktext":["-1.0","-0.5","0.0","0.5","1.0"],"tickvals":[-1,-0.5,0,0.5,0.99999999999999978],"categoryorder":"array","categoryarray":["-1.0","-0.5","0.0","0.5","1.0"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":false,"tickfont":{"color":null,"family":null,"size":25},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":null,"family":null,"size":30}},"scaleanchor":"x","scaleratio":1,"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"#F1F5F5","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":25},"title":{"font":{"size":30}}},"hovermode":"closest","width":850,"height":670,"barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"96445405433":{"x":{},"y":{},"type":"scatter"},"96432936ff9":{"x":{},"y":{}},"9647fa644b3":{"x":{},"y":{},"label":{}},"9647645895":{"x":{},"xend":{},"y":{},"yend":{}},"96421005c57":{"x":{},"xend":{},"y":{},"yend":{}},"9644775da":{"x":{},"y":{}},"9643bd8351c":{"x":{},"y":{}},"9645a8b4db9":{"x":{},"xend":{},"y":{},"yend":{}},"964442e4189":{"x":{},"xend":{},"y":{},"yend":{}},"96475362d1f":{"x":{},"y":{}},"9644a042d2a":{"x":{},"y":{}}},"cur_data":"96445405433","visdat":{"96445405433":["function (y) ","x"],"96432936ff9":["function (y) ","x"],"9647fa644b3":["function (y) ","x"],"9647645895":["function (y) ","x"],"96421005c57":["function (y) ","x"],"9644775da":["function (y) ","x"],"9643bd8351c":["function (y) ","x"],"9645a8b4db9":["function (y) ","x"],"964442e4189":["function (y) ","x"],"96475362d1f":["function (y) ","x"],"9644a042d2a":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </div></div>
@@ -591,8 +594,8 @@ Réplica
 <div class="column">
 <div class="cell">
 <div class="cell-output-display">
-<div id="htmlwidget-c3546a0801bded6af759" style="width:850px;height:670px;" class="plotly html-widget"></div>
-<script type="application/json" data-for="htmlwidget-c3546a0801bded6af759">{"x":{"data":[{"x":[-1,1,1,-1,-1],"y":[-1,-1,1,1,-1],"text":["x: -1<br />y: -1","x:  1<br />y: -1","x:  1<br />y:  1","x: -1<br />y:  1","x: -1<br />y: -1"],"type":"scatter","mode":"lines","line":{"width":3.7795275590551185,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,1,-1,1],"y":[-1,-1,1,1],"text":["A: -1<br />B: -1","A:  1<br />B: -1","A: -1<br />B:  1","A:  1<br />B:  1"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,0,0,1)","opacity":1,"size":11.338582677165356,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,1,-1,1],"y":[-1.3500000000000001,-1.3500000000000001,1.3,1.3],"text":["(1) = 26.67<br />(28 + 25 + 27)/3","a = 33.33<br />(36 + 32 + 32)/3","b = 20<br />(18 + 19 + 23)/3","ab = 30<br />(31 + 30 + 29)/3"],"hovertext":["A: -1<br />y_pos: -1.35<br />Label: (1) = 26.67<br />(28 + 25 + 27)/3","A:  1<br />y_pos: -1.35<br />Label: a = 33.33<br />(36 + 32 + 32)/3","A: -1<br />y_pos:  1.30<br />Label: b = 20<br />(18 + 19 + 23)/3","A:  1<br />y_pos:  1.30<br />Label: ab = 30<br />(31 + 30 + 29)/3"],"textfont":{"size":26.45669291338583,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1],"y":[-1,-1.1000000000000001],"text":"x: -1<br />xend: -1<br />y: -1<br />yend: -1.1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1,1],"y":[-1,-1.1000000000000001],"text":"x: 1<br />xend: 1<br />y: -1<br />yend: -1.1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1.1000000000000001],"y":[-1.1000000000000001],"text":"-","hovertext":"x: -1.1<br />y: -1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1.1000000000000001],"y":[-1.1000000000000001],"text":"+","hovertext":"x: 1.1<br />y: -1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1.1000000000000001],"y":[-1,-1],"text":"x: -1<br />xend: -1.1<br />y: -1<br />yend: -1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1.1000000000000001],"y":[1,1],"text":"x: -1<br />xend: -1.1<br />y: 1<br />yend: 1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1.1000000000000001],"y":[1.1000000000000001],"text":"-","hovertext":"x: -1.1<br />y: 1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1.1000000000000001],"y":[1.1000000000000001],"text":"+","hovertext":"x: 1.1<br />y: 1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":10.958904109589042,"l":10.958904109589042},"plot_bgcolor":"#F1F5F5","paper_bgcolor":"#F1F5F5","font":{"color":"rgba(0,0,0,1)","family":"","size":30},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-1.2100000000000002,1.2100000000000002],"tickmode":"array","ticktext":["-1.0","-0.5","0.0","0.5","1.0"],"tickvals":[-1,-0.5,0,0.5,0.99999999999999978],"categoryorder":"array","categoryarray":["-1.0","-0.5","0.0","0.5","1.0"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":false,"tickfont":{"color":null,"family":null,"size":25},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":null,"family":null,"size":30}},"scaleanchor":"y","scaleratio":1,"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-1.4825000000000002,1.4325000000000001],"tickmode":"array","ticktext":["-1.0","-0.5","0.0","0.5","1.0"],"tickvals":[-1,-0.5,0,0.5,0.99999999999999978],"categoryorder":"array","categoryarray":["-1.0","-0.5","0.0","0.5","1.0"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":false,"tickfont":{"color":null,"family":null,"size":25},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":null,"family":null,"size":30}},"scaleanchor":"x","scaleratio":1,"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"#F1F5F5","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":25},"title":{"font":{"size":30}}},"hovermode":"closest","width":850,"height":670,"barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"6b3084d3ffe":{"x":{},"y":{},"type":"scatter"},"6b30256b3593":{"x":{},"y":{}},"6b3052032b6e":{"x":{},"y":{},"label":{}},"6b3012a84379":{"x":{},"xend":{},"y":{},"yend":{}},"6b307abd4039":{"x":{},"xend":{},"y":{},"yend":{}},"6b30149734f8":{"x":{},"y":{}},"6b30179afd6":{"x":{},"y":{}},"6b30446715d7":{"x":{},"xend":{},"y":{},"yend":{}},"6b303f5467e6":{"x":{},"xend":{},"y":{},"yend":{}},"6b3043c22162":{"x":{},"y":{}},"6b301f1463b9":{"x":{},"y":{}}},"cur_data":"6b3084d3ffe","visdat":{"6b3084d3ffe":["function (y) ","x"],"6b30256b3593":["function (y) ","x"],"6b3052032b6e":["function (y) ","x"],"6b3012a84379":["function (y) ","x"],"6b307abd4039":["function (y) ","x"],"6b30149734f8":["function (y) ","x"],"6b30179afd6":["function (y) ","x"],"6b30446715d7":["function (y) ","x"],"6b303f5467e6":["function (y) ","x"],"6b3043c22162":["function (y) ","x"],"6b301f1463b9":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-8e1fa58cfc3e8709b144" style="width:850px;height:670px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-8e1fa58cfc3e8709b144">{"x":{"data":[{"x":[-1,1,1,-1,-1],"y":[-1,-1,1,1,-1],"text":["x: -1<br />y: -1","x:  1<br />y: -1","x:  1<br />y:  1","x: -1<br />y:  1","x: -1<br />y: -1"],"type":"scatter","mode":"lines","line":{"width":3.7795275590551185,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,1,-1,1],"y":[-1,-1,1,1],"text":["A: -1<br />B: -1","A:  1<br />B: -1","A: -1<br />B:  1","A:  1<br />B:  1"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,0,0,1)","opacity":1,"size":11.338582677165356,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,1,-1,1],"y":[-1.3500000000000001,-1.3500000000000001,1.3,1.3],"text":["(1) = 26.67<br />(28 + 25 + 27)/3","a = 33.33<br />(36 + 32 + 32)/3","b = 20<br />(18 + 19 + 23)/3","ab = 30<br />(31 + 30 + 29)/3"],"hovertext":["A: -1<br />y_pos: -1.35<br />Label: (1) = 26.67<br />(28 + 25 + 27)/3","A:  1<br />y_pos: -1.35<br />Label: a = 33.33<br />(36 + 32 + 32)/3","A: -1<br />y_pos:  1.30<br />Label: b = 20<br />(18 + 19 + 23)/3","A:  1<br />y_pos:  1.30<br />Label: ab = 30<br />(31 + 30 + 29)/3"],"textfont":{"size":26.45669291338583,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1],"y":[-1,-1.1000000000000001],"text":"x: -1<br />xend: -1<br />y: -1<br />yend: -1.1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1,1],"y":[-1,-1.1000000000000001],"text":"x: 1<br />xend: 1<br />y: -1<br />yend: -1.1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1.1000000000000001],"y":[-1.1000000000000001],"text":"-","hovertext":"x: -1.1<br />y: -1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1.1000000000000001],"y":[-1.1000000000000001],"text":"+","hovertext":"x: 1.1<br />y: -1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1.1000000000000001],"y":[-1,-1],"text":"x: -1<br />xend: -1.1<br />y: -1<br />yend: -1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1,-1.1000000000000001],"y":[1,1],"text":"x: -1<br />xend: -1.1<br />y: 1<br />yend: 1","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[-1.1000000000000001],"y":[1.1000000000000001],"text":"-","hovertext":"x: -1.1<br />y: 1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1.1000000000000001],"y":[1.1000000000000001],"text":"+","hovertext":"x: 1.1<br />y: 1.1","textfont":{"size":34.015748031496067,"color":"rgba(0,0,0,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.305936073059364,"r":7.3059360730593621,"b":10.958904109589042,"l":10.958904109589042},"plot_bgcolor":"#F1F5F5","paper_bgcolor":"#F1F5F5","font":{"color":"rgba(0,0,0,1)","family":"","size":30},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-1.2100000000000002,1.2100000000000002],"tickmode":"array","ticktext":["-1.0","-0.5","0.0","0.5","1.0"],"tickvals":[-1,-0.5,0,0.5,0.99999999999999978],"categoryorder":"array","categoryarray":["-1.0","-0.5","0.0","0.5","1.0"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":false,"tickfont":{"color":null,"family":null,"size":25},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":null,"family":null,"size":30}},"scaleanchor":"y","scaleratio":1,"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-1.4825000000000002,1.4325000000000001],"tickmode":"array","ticktext":["-1.0","-0.5","0.0","0.5","1.0"],"tickvals":[-1,-0.5,0,0.5,0.99999999999999978],"categoryorder":"array","categoryarray":["-1.0","-0.5","0.0","0.5","1.0"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":false,"tickfont":{"color":null,"family":null,"size":25},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":null,"family":null,"size":30}},"scaleanchor":"x","scaleratio":1,"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"#F1F5F5","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":25},"title":{"font":{"size":30}}},"hovermode":"closest","width":850,"height":670,"barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"9646f231ae9":{"x":{},"y":{},"type":"scatter"},"9644ff3772":{"x":{},"y":{}},"9641e132006":{"x":{},"y":{},"label":{}},"96411173fd6":{"x":{},"xend":{},"y":{},"yend":{}},"96439b25603":{"x":{},"xend":{},"y":{},"yend":{}},"9644ed378c9":{"x":{},"y":{}},"9644a72efb":{"x":{},"y":{}},"96444a7a56":{"x":{},"xend":{},"y":{},"yend":{}},"964171e4178":{"x":{},"xend":{},"y":{},"yend":{}},"96451c62e7c":{"x":{},"y":{}},"9647c6e7f89":{"x":{},"y":{}}},"cur_data":"9646f231ae9","visdat":{"9646f231ae9":["function (y) ","x"],"9644ff3772":["function (y) ","x"],"9641e132006":["function (y) ","x"],"96411173fd6":["function (y) ","x"],"96439b25603":["function (y) ","x"],"9644ed378c9":["function (y) ","x"],"9644a72efb":["function (y) ","x"],"96444a7a56":["function (y) ","x"],"964171e4178":["function (y) ","x"],"96451c62e7c":["function (y) ","x"],"9647c6e7f89":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </div><div class="column">
@@ -1146,7 +1149,7 @@ Réplica
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p><span class="footer-text">© 2026 <a href="https://stevenggoni.github.io/">Steven García Goñi</a>| <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Licencia CC BY NC 4.0</a></span> <img src="https://stevenggoni.github.io/images/Cuervos_SinFondo-02.png" class="footer-logo"></p>
+<p><span class="footer-text">© 2026 <a href="https://stevenggoni.github.io/">Steven García Goñi</a>| <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Licencia CC BY NC SA 4.0</a></span> <img src="https://stevenggoni.github.io/images/Cuervos_SinFondo-02.png" class="footer-logo"></p>
 </div>
 </div></div>
 
@@ -1163,7 +1166,6 @@ Réplica
   <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
   <script src="site_libs/revealjs/plugin/search/search.js"></script>
   <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>
@@ -1178,7 +1180,7 @@ Réplica
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1331,27 +1333,9 @@ Réplica
         // Factor of the display size that should remain empty around the content
         margin: 5.0e-2,
 
-        math: {
-          mathjax: '',
-          config: 'TeX-AMS_HTML-full',
-          tex2jax: {
-            inlineMath: [['\\(','\\)']],
-            displayMath: [['\\[','\\]']],
-            balanceBraces: true,
-            processEscapes: false,
-            processRefs: true,
-            processEnvironments: true,
-            preview: 'TeX',
-            skipTags: ['script','noscript','style','textarea','pre','code'],
-            ignoreClass: 'tex2jax_ignore',
-            processClass: 'tex2jax_process'
-          },
-        },
-
         // reveal.js plugins
         plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
 
-          RevealMath,
           RevealNotes,
           RevealSearch,
           RevealZoom
@@ -1510,7 +1494,8 @@ Réplica
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1519,8 +1504,69 @@ Réplica
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1534,6 +1580,7 @@ Réplica
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

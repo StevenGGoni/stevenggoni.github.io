@@ -86,3 +86,9 @@ Propio del campo de la ingeniería de calidad y muestreo de aceptación, este vi
 * [Estimación bayesiana de tiempos](interactivos/tiempos-bayes.html){target="_blank"}
 
 En contextos de producción de alta variedad y bajo volumen (HMLV) o en etapas tempranas de diseño de procesos, la recolección masiva de datos mediante muestreo de tiempos tradicional resulta costosa o inviable. La estimación bayesiana ayuda a lidiar con esto. En este recurso encontrará una simplifación didáctica a esta estimación, basada en el modelo Normal-Normal.
+
+## Diseño de experimentos
+
+* [Simulador de ascenso empinado](interactivos/ascenso_empinado.html){target="_blank"}
+
+Herramienta interactiva de apoyo para explorar el método de ascenso empinado en Metodología de Superficies de Respuesta (RSM).

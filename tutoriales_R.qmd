@@ -6,8 +6,6 @@ format:
     toc-depth: 3
     toc-expand: false
     code-fold: false
-    collapse-sections: true
-    collapse-open: false
 ---
 
 ```{r echo=FALSE}
@@ -61,6 +59,10 @@ Tutorial sobre la estructuración de diseños factoriales $2^k$ bajo restriccion
 * [Experimento factorial fraccionado $2^{k-p}_{R}$](tutoriales_R/factorial_fraccionado_R.html){target="_blank"}
 
 Esta es una guía para la construcción y análisis de diseños factoriales fraccionados $2^{k-p}_R$.
+
+* [Ejercicio integrador: Factorial fraccionado $2^{k-p}_{R}$](tutoriales_R/ejercicio_integrador_FF.html){target="_blank"}
+
+Caso práctico integrador resuelto en R sobre el planteamiento y análisis de un experimento factorial fraccionado $2^{k-p}_R$.
 
 * [Diseños de segundo orden para RSM](tutoriales_R/RSM_R.html){target="_blank"}
 

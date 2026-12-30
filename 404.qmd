@@ -1,0 +1,13 @@
+---
+title: "Página no encontrada"
+---
+
+La página que busca no existe o fue movida a otra dirección.
+
+Puede volver a explorar el sitio desde aquí:
+
+- [Inicio](index.qmd)
+- [Publicaciones](publicaciones.qmd)
+- [Material de clases](clases.qmd)
+- [Tutoriales en R](tutoriales_R.qmd)
+- [Simulaciones y visualizadores](interactivos.qmd)

@@ -601,7 +601,7 @@ La gran mayoría de estudios responden al salario promedio. Inclusive, muchos de
 :::
 
 ::: {.column .img-fit width="40%"}
-{{< video img/salario_promedio.mp4 height="710">}}
+{{< video https://youtu.be/1ROFw3ikMvU height="710" >}}
 :::
 :::::
 
@@ -952,7 +952,7 @@ $$
 ::: {.column}
 
 <iframe 
-src="https://stevenggoni.github.io/interactivos/curtosis-embded.html"
+src="../interactivos/curtosis-embed.html"
 width="100%" 
 height="700" 
   style="border: 1px solid #33111422; border-radius: 8px; background-color: #F1F5F5; overflow: hidden;"

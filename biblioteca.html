@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./images/logo.png" rel="icon" type="image/png">
+<link href="./images/Cuervos_SinFondo-02.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -80,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Buscar"
   }
 }</script>
-<script src="https://cdn.userway.org/widget.js" data-account="AJmG8zlfIo"></script>
+<script defer="" src="https://cdn.userway.org/widget.js" data-account="AJmG8zlfIo"></script>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -264,8 +264,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./images/logo.png" alt="Logo de un cuervo" class="navbar-logo light-content">
-    <img src="./images/logo.png" alt="Logo de un cuervo" class="navbar-logo dark-content">
+    <img src="./images/Cuervos_SinFondo-02.png" alt="Logo de un cuervo" class="navbar-logo light-content">
+    <img src="./images/Cuervos_SinFondo-02.png" alt="Logo de un cuervo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Steven García Goñi <span class="navbar-subtitle">Estadística e Ingeniería</span></span>
@@ -319,6 +319,10 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="./resume.pdf" target="_blank">
  <span class="dropdown-text">Currículum</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./biblioteca.html">
+ <span class="dropdown-text">Biblioteca personal</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./logo.html">
@@ -428,6 +432,13 @@ Cargando catálogo…
   .estado-leido     { background: #fbe7b2; color: #7a4f01; }
   .estado-abandonado{ background: #f8c6cd; color: #991b1b; }
   .estado-prestado  { background: #a4262c; color: #ffffff; }
+
+  /* Adaptación a modo oscuro */
+  body.quarto-dark .card { background: #1e242b; border-color: #3a4450; }
+  body.quarto-dark .card img { background: #15191e; }
+  body.quarto-dark .title { color: #f1f5f5; }
+  body.quarto-dark .meta, body.quarto-dark .stats { color: #cbd5e1; }
+  body.quarto-dark #buscador, body.quarto-dark #filtroEstado { background: #1e242b; color: #f1f5f5; border-color: #3a4450; }
 </style>
 <script>
   let libros = [];
@@ -461,7 +472,7 @@ Cargando catálogo…
   }
 
   async function cargarLibros() {
-    const resp = await fetch('./libros.json?t=' + Date.now());
+    const resp = await fetch('./libros.json');
     libros = await resp.json();
 
     // Ordenar alfabéticamente por título en español
@@ -496,7 +507,7 @@ Cargando catálogo…
     contador.textContent = `Mostrando ${filtrados.length} de ${libros.length} libros`;
     catalogo.innerHTML = filtrados.map(l => `
       <article class="card">
-        ${l.portada ? `<img src="${l.portada.replace('http://', 'https://')}" alt="Portada" loading="lazy">` : ''}
+        ${l.portada ? `<img src="${l.portada.replace('http://', 'https://')}" alt="Portada de ${(l.titulo || 'libro').replace(/"/g, '&quot;')}" loading="lazy">` : ''}
         <div class="title">${l.titulo || 'Sin título'}</div>
         <div class="meta">${l.autor || 'Autor desconocido'} ${l.anio ? `(${l.anio})` : ''}</div>
         ${l.isbn ? `<div class="meta">ISBN: ${l.isbn}</div>` : ''}
@@ -516,7 +527,7 @@ Cargando catálogo…
 
 
 </main> <!-- /main -->
-<script data-goatcounter="https://stevenggoni.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://stevenggoni.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -638,7 +649,7 @@ Cargando catálogo…
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/stevenggoni\.github\.io");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1045,7 +1056,7 @@ Cargando catálogo…
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Creado con <a href="https://quarto.org"><iconify-icon role="img" inline="" icon="simple-icons:quarto" aria-label="Quarto Logo" title="Quarto Logo"></iconify-icon> Quarto</a></p>
+<p>Creado con <a href="https://quarto.org"><iconify-icon role="img" inline="" icon="simple-icons:quarto" aria-label="Quarto Logo" title="Quarto Logo"></iconify-icon> Quarto</a> con la ayuda de <a href="https://gemini.google.com"><iconify-icon role="img" inline="" icon="logos:google-gemini" aria-label="Gemini Logo" title="Gemini Logo"></iconify-icon></a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

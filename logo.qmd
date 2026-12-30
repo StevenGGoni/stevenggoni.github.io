@@ -1,5 +1,5 @@
 ---
-title: "Personal brand"
+title: "Identidad visual"
 format: html
 ---
 
@@ -17,7 +17,7 @@ Pero esto no es solo un logo, sino que es una representación que busca unir mis
 
 ::: {.img-right-wrap}
 ![Escudo histórico del valle de Goñi (Navarra)](images/Escudo_de_Goñi.svg)
-[*<span style="font-size: 12px;">Escudo histórico del valle de Goñi (Navarra), que le da origen al apellido*</span>](https://es.wikipedia.org/wiki/Go%C3%B1i){target="_blank"}
+[<span style="font-size: 12px;">*Escudo histórico del valle de Goñi (Navarra), que le da origen al apellido*</span>](https://es.wikipedia.org/wiki/Go%C3%B1i){target="_blank"}
 :::
 
 Por otro lado, [Goñi](https://apellidosvasconavarros.es/apellidos/goni/?v=324d8a1d3f81){target="_blank"} es mi segundo apellido y tradicionalmente a todos en nuestra familia se nos conoce por el mismo. Aun cuando llegue a lugares nuevos, poco a poco adoptan la costumbre de llamarnos Goñi, por lo que era esencial que formara parte de mi imagen personal. 

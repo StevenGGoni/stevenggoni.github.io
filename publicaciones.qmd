@@ -6,8 +6,6 @@ format:
     toc-depth: 3
     toc-expand: false
     code-fold: false
-    collapse-sections: true
-    collapse-open: false
 ---
 
 A continuación se presentan algunas de mis contribuciones en investigación y consultoría. Puede consultar el listado completo en mi perfil de [{{< iconify fa6-brands:google-scholar >}} Google Scholar](https://scholar.google.com/citations?user=X_3YTJ0AAAAJ&hl=es){target="_blank"}.
@@ -21,7 +19,7 @@ A continuación se presentan algunas de mis contribuciones en investigación y c
 
 ::: {.publication-item}
 <span>{{< iconify fa6-solid:file-lines >}}</span> **[S. García-Goñi]{.ul}**, A. Loría-García, H. Quesada-Leitón. (2023). **Efectos del sexismo hacia las mujeres sobre la autoeficacia y desempeño en matemática de los hombres: Modelos de ecuaciones estructurales desde la teoría del sexismo ambivalente**. *Revista Uniciencia*.  
-[[DOI](http://dx.doi.org/10.15359/ru.37-1.19){target="_blank"}]{.btn-pub} [[Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=es&user=X_3YTJ0AAAAJ&sortby=pubdate&citation_for_view=X_3YTJ0AAAAJ:d1gkVwhDpl0C){target="_blank"}]{.btn-pub}
+[[DOI](https://doi.org/10.15359/ru.37-1.19){target="_blank"}]{.btn-pub} [[Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=es&user=X_3YTJ0AAAAJ&sortby=pubdate&citation_for_view=X_3YTJ0AAAAJ:d1gkVwhDpl0C){target="_blank"}]{.btn-pub}
 :::
 
 
@@ -50,13 +48,13 @@ A continuación se presentan algunas de mis contribuciones en investigación y c
 ::: {.publication-item}
 <span>{{< iconify fa6-solid:file-lines >}}</span> A. Campos Calvo, M. F. Castillo Vega,
 F. Mora Mora. (2026). **Rediseño del sistema de planificación y asignación de recurso humano para la Central de Esterilización y Equipo del Hospital Nacional de Niños**. *Repositorio SIBDI*.  
-[[Link pendiente](){target="_blank"}]{.btn-pub}
+*(Link pendiente)*
 :::
 
 ::: {.publication-item}
 <span>{{< iconify fa6-solid:file-lines >}}</span> M. Echandi Sáenz, R. Hernández Vega,
 M. Lara Fernández. (2026). **Rediseño del proceso de control de calidad del cobro de servicio del acueducto municipal de la Municipalidad de Belén**. *Repositorio SIBDI*.  
-[[Link pendiente](){target="_blank"}]{.btn-pub}
+*(Link pendiente)*
 :::
 
 ::: {.publication-item}

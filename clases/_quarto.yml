@@ -6,7 +6,7 @@ project:
     - "!Guia_practicas_laboratoriales.qmd"
 
 author: "Steven García Goñi<br>[steven.garciagoni@ucr.ac.cr](mailto:steven.garciagoni@ucr.ac.cr)"
-license: "CC BY NC 4.0"
+license: "CC BY NC SA 4.0"
 lang: es
 date-format: long
 knitr: 
@@ -27,7 +27,6 @@ format:
     width: 1920
     height: 1080
     margin: 0.05
-    mathjax: true
     footer: |
-      <span class="footer-text">© 2026 [Steven García Goñi](https://stevenggoni.github.io/)| [Licencia CC BY NC 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)</span>
+      <span class="footer-text">© 2026 [Steven García Goñi](https://stevenggoni.github.io/)| [Licencia CC BY NC SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)</span>
       <img src="https://stevenggoni.github.io/images/Cuervos_SinFondo-02.png" class="footer-logo">

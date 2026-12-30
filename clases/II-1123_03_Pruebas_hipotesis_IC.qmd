@@ -427,7 +427,7 @@ $$ \Rightarrow \bar{x} - z_{\frac{\alpha}{2}} \cdot \frac{\sigma}{\sqrt{n}} < \m
 
 ::: {.column .img-fit width="40%"}
 
-{{< video img/reverse_basketball.mp4 height="710">}}
+{{< video https://youtu.be/6sbcJn7OiYU height="710" >}}
 
 :::
 

@@ -2,85 +2,90 @@
 title: "Steven García Goñi"
 subtitle: |
   Ingeniero Industrial y M.Sc. en Estadística
-image: images\Sticker_WhiteVer.svg
+image: images/Sticker_WhiteVer.svg
 format:
   html:
     grid:
       body-width: 1200px
-about: 
+about:
   id: hero-heading
   template: solana
   # image-shape: round
   image-width: 13em
   links:
-  - text: '{{< iconify fa6-solid:envelope title="Correo electrónico">}}'
-    href: mailto:steven.garciagoni@ucr.ac.cr
-    aria-label: "Correo electrónico"
-  - text: '{{< iconify mdi:github title="GitHub" >}}'
-    href: https://github.com/StevenGGoni
-  - text: '{{< iconify mdi:linkedin title="LinkedIn" >}}'
-    href: https://www.linkedin.com/in/sggoni/
-  - text: '{{< iconify fa6-brands:google-scholar title="Google Académico" >}}'
-    href: https://scholar.google.com/citations?user=X_3YTJ0AAAAJ&hl=es
-  - text: '{{< iconify simple-icons:orcid title="Orcid" >}}'
-    href: https://orcid.org/0000-0002-1822-5465
-  - text: '{{< iconify simple-icons:scopus title="Scopus" >}}'
-    href: https://www.scopus.com/authid/detail.uri?authorId=58504295000
-  - text: '{{< iconify academicons:researchgate-square title="ResearchGate" >}}'
-    href: https://www.researchgate.net/profile/Steven-Garcia-Goni
-  - text: '{{< iconify academicons:cv-square title="CV" >}}'
-    href: https://stevenggoni.github.io/resume.pdf
+    - text: '{{< iconify fa6-solid:envelope title="Correo electrónico" >}}'
+      href: mailto:steven.garciagoni@ucr.ac.cr
+      aria-label: "Correo electrónico"
+    - text: '{{< iconify mdi:github title="GitHub" >}}'
+      href: https://github.com/StevenGGoni
+    - text: '{{< iconify mdi:linkedin title="LinkedIn" >}}'
+      href: https://www.linkedin.com/in/sggoni/
+    - text: '{{< iconify fa6-brands:google-scholar title="Google Académico" >}}'
+      href: https://scholar.google.com/citations?user=X_3YTJ0AAAAJ&hl=es
+    - text: '{{< iconify simple-icons:orcid title="ORCID" >}}'
+      href: https://orcid.org/0000-0002-1822-5465
+    - text: '{{< iconify simple-icons:scopus title="Scopus" >}}'
+      href: https://www.scopus.com/authid/detail.uri?authorId=58504295000
+    - text: '{{< iconify academicons:researchgate-square title="ResearchGate" >}}'
+      href: https://www.researchgate.net/profile/Steven-Garcia-Goni
+    - text: '{{< iconify academicons:cv-square title="CV" >}}'
+      href: resume.pdf
 ---
 
 :::{#hero-heading}
 
-Este sitio tiene como objetivo compartir mis proyectos y algunos recursos de enseñanza para los cursos que imparto, así como otros artículos sobre ingeniería, estadística y R (y algunas veces en Phyton). 
+Este sitio reúne mis proyectos, recursos docentes para los cursos que imparto y notas sobre ingeniería, estadística, R y, en ocasiones, Python.
 
-# ¿Quién soy?
+## ¿Quién soy?
 
-## Brevemente
+### Brevemente
 
 ![](images/profile.jpg){.img-left}
 
-Mi nombre es Steven García Goñi, soy de Costa Rica y por lo general las personas suelen llamarme Goñi. Tengo una Licenciatura en Ingeniería Industrial (2020) y una Maestría Académica en Estadística (2025), ambas por mi *alma mater*, la Universidad de Costa Rica. 
+Soy Steven García Goñi, de Costa Rica (por lo general me dicen Goñi). Cuento con una Licenciatura en Ingeniería Industrial (2020) y una Maestría Académica en Estadística (2025), ambas por la Universidad de Costa Rica.
 
-Me gusta la lectura de libros clásicos, principalmente rusos, y filosofía. Mi autor favorito es Dostoievski. Recientemente estoy ampliando mis horizontes hacia la literatura japonesa, mis comienzos estuvieron marcados por Poe y el realismo mágico. Puede consultar mis lecturas [aquí](https://stevenggoni.github.io/biblioteca.html){target="_blank"} Además, me encanta la panadería, por lo que dedico buena parte de mi tiempo libre en experimentar en la elaboración de panes. 
+Disfruto la lectura de clásicos, sobre todo rusos, la filosofía y Dostoievski es, de momento, mi autor favorito; últimamente he explorado literatura japonesa, tras empezar por Poe y el realismo mágico. Puede revisar mis lecturas en [mi biblioteca](biblioteca.html). Fuera de la academia, dedico parte de mi tiempo libre a experimentar con panadería.
 
-> **All models are wrong, but some are useful** 
-> - *George Box*
+> **All models are wrong, but some are useful**  
+> — *George Box*
 
-> **It's easy to lie with statistics, but it's hard to tell the truth without them** > - *Andrejs Dunkels*
+> **It's easy to lie with statistics, but it's hard to tell the truth without them**  
+> — *Andrejs Dunkels*
 
-> **Without data, you’re just another person with an opinion** 
-> - *W. Edwards Deming*
+> **Without data, you’re just another person with an opinion**  
+> — *W. Edwards Deming*
 
-## ¿Qué he hecho? 
+## ¿Qué he hecho?
 
-Durante mis estudios de Licenciatura, desde 2016, trabajé durante los interciclos universitarios en la creación, mantenimiento y actualización de un Sistema Integrado de Gestión (SIG) con las normas AS9100 e ISO 9001, logrando ser una de las primeras empresas en Costa Rica en conseguirlo. Desde el 2018 hasta el 2021 fue mi labor a tiempo completo, incluyendo la automatización de tareas repetitivas. 
+Desde 2016, durante los interciclos de la Licenciatura, participé en la creación, mantenimiento y actualización de un Sistema Integrado de Gestión (SIG) bajo AS9100 e ISO 9001, en una de las primeras empresas en lograrlo en Costa Rica. Entre 2018 y 2021 trabajé ahí a tiempo completo, incluyendo automatización de tareas repetitivas y diversos proyectos de mejora continua, con implementación de herramientas estadísticas e indicadores (KPI).
 
-Gracias a esta experiencia, del 2020 al 2023 formé parte del Comité Técnico Nacional 061 - Aeroespacial para el desarrollo y revisión de los trabajos de normalización en el campo aeroespacial, incluyendo la adaptación de 21 normas internacionales. 
-
-Entre otras actividades, hice servicios profesionales en auditorías de segunda parte de la norma AS9100D para PyMEs de Costa Rica y fui consultor y analista de datos.
+De 2020 a 2023 integré el Comité Técnico Nacional 061 (Aeroespacial), colaborando en normalización y adaptación de 21 normas internacionales. También he realizado auditorías de segunda parte de AS9100D para PyMEs costarricenses y consultoría en análisis de datos.
 
 ## ¿Qué hago?
 
-Desde el 2022 soy profesor e investigador en la Escuela de Ingeniería Industrial de la Universidad de Costa Rica, donde me desempeño como docente de cursos como 
+Desde 2022 soy profesor e investigador en la Escuela de Ingeniería Industrial de la Universidad de Costa Rica. He impartido cursos como:
 
-* Probabilidad y estadística
-* Estadística Industrial 1 (Nueva estructura curricular)
-* Estadística Industrial 2 (Nueva estructura curricular)
-* Diseño de experimentos (DoE) básico
-* Ingeniería de Calidad
-* Diseño de experimentos (DoE) avanzado
-* Entre otros relacionados con estadística y machine learning
+- Probabilidad y estadística
+- Estadística para Ingeniería Industrial 1 (nueva estructura curricular)
+- Estadística para Ingeniería Industrial 2 (nueva estructura curricular)
+- Estadística para Ingeniería Industrial 3 (nueva estructura curricular)
+- Diseño de experimentos (DoE) básico
+- Ingeniería de Calidad
+- Diseño de experimentos (DoE) avanzado
 
-En 2025 tuve la oportunidad de impartir Tópicos de Diseño Experimental para el Programa de Posgrado de Estadística de la UCR. 
+Además de otros temas afines a estadística y *machine learning*, incluyendo el curso libre *MS Excel para la Automatización de Tareas Repetitivas* y el taller de capacitación docente *Elementos de psicometría para la medición de variables cualitativas en Ingeniería Industrial*.
 
-## Mis intereses en investigación
+En 2025 impartí *Tópicos de Diseño Experimental* en el Programa de Posgrado en Estadística de la UCR.
 
-Mis intereses de investigación se pueden resumir en dos grandes aristas: 
+También me encargo del diseño de contenidos y de la instrucción de cursos para la industria médica en Costa Rica, tales como *Caracterización de procesos con diseño de experimentos*, *Machine Learning para la toma de decisiones* y *Estadística aplicada*.
 
-* La aplicación de estadística industrial 
-* El diseño estadístico de experimentos (DoE)
+## Intereses de investigación
 
-No obstante, me considero una persona abierta a explorar nuevas áreas. 
+Mis líneas principales se centran en:
+
+- Aplicación de estadística industrial
+- Diseño estadístico de experimentos (DoE)
+
+También mantengo apertura para explorar nuevas áreas aplicadas.
+
+:::

@@ -239,7 +239,7 @@ library(tidyverse)
 
 ::: {.column .img-fit width="46%"}
 
-{{< video img/sesgo_video.mp4 height="720">}}
+{{< video https://youtu.be/mCtXPEilXE4 height="720" >}}
 
 :::
 
@@ -325,7 +325,7 @@ library(tidyverse)
 
 Tomado de [@picanumeros](https://www.tiktok.com/@picanumeros){target="_blank"}
 
-{{< video img/simpson_video.mp4 height="705">}}
+{{< video https://youtu.be/IMd-5zoBYco height="705" >}}
 
 :::
 
@@ -1054,7 +1054,7 @@ $$
 
 ::: {.column .img-fit width="60%"}
 
-![Tomado de [Javier Álvarez Liébana](https://cartasdelaplace.substack.com/p/carta-2){target=_blank"}](img/datasaurio.webp)
+![Tomado de [Javier Álvarez Liébana](https://cartasdelaplace.substack.com/p/carta-2){target="_blank"}](img/datasaurio.webp)
 
 :::
 

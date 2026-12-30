@@ -6,8 +6,6 @@ format:
     toc-depth: 3
     toc-expand: false
     code-fold: false
-    collapse-sections: true
-    collapse-open: false
 ---
 
 ```{r echo=FALSE}
@@ -30,4 +28,8 @@ La cifra 30 se ha convertido en una especie de "*número mágico*" que, supuesta
 
 * [Diagrama de decisión para pruebas de hipótesis](infografias/esquema_PH.pdf){target="_blank"} 
 
-Este diagrama le puede ayudar a tomar decisiones sobre la prueba de hipótesis que debe llevarse a cabo. 
+Este diagrama le puede ayudar a tomar decisiones sobre la prueba de hipótesis que debe llevarse a cabo.
+
+* [Diagrama detallado de decisión para pruebas de hipótesis](infografias/esquema_hipotesis_detallado.pdf){target="_blank"}
+
+Versión detallada del esquema de selección de pruebas de hipótesis según el tipo de variable, número de grupos y supuestos.

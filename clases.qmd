@@ -20,7 +20,7 @@ Aquí encontrará las clases de los diferentes cursos del área de conocimiento 
 
 4.  [Probabilidad básica](clases/II-1120_04_Probabilidad_básica.html){target="_blank"}
 
-5.  [Variables aleatorias](clases/II-1120_05_Variables_aleatorias.html){targe="_blank"}
+5.  [Variables aleatorias](clases/II-1120_05_Variables_aleatorias.html){target="_blank"}
 
 6.  [Distribuciones de probabilidad discretas](clases/II-1120_06_Distribuciones_discretas.html){target="_blank"}
 

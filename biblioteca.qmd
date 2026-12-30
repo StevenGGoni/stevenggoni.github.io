@@ -34,6 +34,13 @@ page-layout: full
   .estado-leido     { background: #fbe7b2; color: #7a4f01; }
   .estado-abandonado{ background: #f8c6cd; color: #991b1b; }
   .estado-prestado  { background: #a4262c; color: #ffffff; }
+
+  /* Adaptación a modo oscuro */
+  body.quarto-dark .card { background: #1e242b; border-color: #3a4450; }
+  body.quarto-dark .card img { background: #15191e; }
+  body.quarto-dark .title { color: #f1f5f5; }
+  body.quarto-dark .meta, body.quarto-dark .stats { color: #cbd5e1; }
+  body.quarto-dark #buscador, body.quarto-dark #filtroEstado { background: #1e242b; color: #f1f5f5; border-color: #3a4450; }
 </style>
 
 <script>
@@ -68,7 +75,7 @@ page-layout: full
   }
 
   async function cargarLibros() {
-    const resp = await fetch('./libros.json?t=' + Date.now());
+    const resp = await fetch('./libros.json');
     libros = await resp.json();
 
     // Ordenar alfabéticamente por título en español
@@ -103,7 +110,7 @@ page-layout: full
     contador.textContent = `Mostrando ${filtrados.length} de ${libros.length} libros`;
     catalogo.innerHTML = filtrados.map(l => `
       <article class="card">
-        ${l.portada ? `<img src="${l.portada.replace('http://', 'https://')}" alt="Portada" loading="lazy">` : ''}
+        ${l.portada ? `<img src="${l.portada.replace('http://', 'https://')}" alt="Portada de ${(l.titulo || 'libro').replace(/"/g, '&quot;')}" loading="lazy">` : ''}
         <div class="title">${l.titulo || 'Sin título'}</div>
         <div class="meta">${l.autor || 'Autor desconocido'} ${l.anio ? `(${l.anio})` : ''}</div>
         ${l.isbn ? `<div class="meta">ISBN: ${l.isbn}</div>` : ''}

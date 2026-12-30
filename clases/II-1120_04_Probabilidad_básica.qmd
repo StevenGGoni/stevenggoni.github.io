@@ -107,7 +107,7 @@ Estadísticos que son función de una población, que indefectiblemente resumen 
 :::
 
 ::: {.column .img-fit width="40%"}
-{{< video img/sombra_sapo.mp4 height="710">}}
+{{< video https://youtu.be/LnjQk21kObk height="710" >}}
 :::
 :::::
 
