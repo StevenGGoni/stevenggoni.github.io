@@ -144,25 +144,27 @@ tibble::tribble(
 
 # Cursos, certificados y reconocimientos
 
-- Inglés intermedio - alto (B2) - *Universidad de Costa Rica*
+- Inglés intermedio - alto (B2) - *Universidad de Costa Rica* (2025)
 
-- Competencias Digitales para la Docencia - *Universidad de Costa Rica*
+- Competencias Digitales para la Docencia - *Universidad de Costa Rica* (2023; formación continua)
 
-- Calibración de sonómetros - *LACOMET (LCM)*
+- Calibración de sonómetros - *LACOMET (LCM)* (2023)
 
-- Participación CTN 061 Aeroespacial - *INTECO*
+- Participación CTN 061 Aeroespacial - *INTECO* (2023)
 
-- Scrum Foundation - *CertiProf*
+- Scrum Foundation - *CertiProf* (2023)
 
-- MongoDB - *Udemy*
+- MongoDB - *Udemy* (2023)
 
-- Machine Learning - R y Python para Data Science - *Udemy*
+- Machine Learning - R y Python para Data Science - *Udemy* (2022)
 
-- Técnicas estadísticas para la gestión ambiental - *Universidad de Costa Rica*
+- SQL - *Udemy* (2020)
 
-- Auditor interno AS9100C e ISO 9001:2008 - *TechShop Internacional, S.A.*
+- Técnicas estadísticas para la gestión ambiental - *Universidad de Costa Rica* (2018)
 
-- Auditor interno AS9100D e ISO 9001:2015 - *TechShop Internacional, S.A.*
+- Auditor interno AS9100D e ISO 9001:2015 - *TechShop Internacional, S.A.* (2018)
+
+- Auditor interno AS9100C e ISO 9001:2008 - *TechShop Internacional, S.A.* (2017)
 
 
 # Publicaciones indexadas
@@ -210,6 +212,9 @@ tibble::tribble(
 #| output: asis
 tibble::tribble(
   ~degree, ~uni, ~loc, ~dates, ~details,
+  "ICIEIM / CIO (Alcoy, España)", "", "UPV / ADINGOR / CIGIP", "2-3 Jul. 2026",
+  c("S. García-Goñi, H. Grillo (2026). \\textbf{A Metaheuristic Approach for Constrained Mixture Experimental Design Using Weighted D and A-Optimality Criteria}. Trabajo enviado al 20th International Conference on Industrial Engineering and Industrial Management (ICIEIM) - XXX Congreso de Ingeniería de Organización (CIO) (sin asistencia presencial)."),
+
   "Universidad de Costa Rica", "", "Grupo de Ingeniería Aeroespacial", "22 Jun. 2023",
   c("Calidad y Normalización en la Industria Aeroespacial")
 ) |>

@@ -20,7 +20,7 @@ En esta sección encontrará tutoriales desarrollados en R para la resolución d
 
 * [Guía básica de R: Introducción](tutoriales_R/introduccionR.html){target="_blank"}
 
-Para los que nunca han programado, o al menos nunca han programado en R/Rstudio.
+Para los que nunca han programado, o al menos nunca han programado en R/RStudio.
 
 ## Estadística `r fontawesome::fa("chart-line")`
 
@@ -32,9 +32,9 @@ Una demostración por intuición de cuándo y por qué funciona el TLC.
 
 Un pequeño tutorial con ejercicios resueltos sobre covarianza y correlaciones. 
 
-* [Intervalos de confianza, Pruebas de hipótesis y tamaño de muestra](tutoriales_R/Pruebas_hipotesis.html){target="_blank"}
+* [Intervalos de confianza, pruebas de hipótesis y tamaño de muestra](tutoriales_R/Pruebas_hipotesis.html){target="_blank"}
 
-Ejercicios resueltos de la clase de Intervalos de Confianza y Pruebas de hipótesis. Incluye consideraciones para el cálculo del tamaño de muestra de forma clásica (intervalos) y con potencia estadística. 
+Ejercicios resueltos de la clase de intervalos de confianza y pruebas de hipótesis. Incluye consideraciones para el cálculo del tamaño de muestra de forma clásica (intervalos) y con potencia estadística. 
 
 * [Ejercicio integrador resuelto](tutoriales_R/Ejercicio_integrador_PH.html){target="_blank"}
 
@@ -46,7 +46,7 @@ Una guía práctica para determinar el tamaño de muestra en modelos de regresi�
 y ANOVA. Cubre desde diseños balanceados y desbalanceados hasta experimentos factoriales 
 y reductores de ruido, utilizando el índice $f$ de Cohen y la librería `pwr` de R.
 
-## Diseño de experimentos 
+## Diseño de experimentos `r fontawesome::fa("flask")`
 
 * [Experimento factorial completo $2^k$](tutoriales_R/factorial_R.html){target="_blank"}
 
@@ -66,7 +66,7 @@ Caso práctico integrador resuelto en R sobre el planteamiento y análisis de un
 
 * [Diseños de segundo orden para RSM](tutoriales_R/RSM_R.html){target="_blank"}
 
-En este tutorial encontrará como se pueden diseñar y analizar experimentos de RSM de segundo orden, en particular el Diseño Central Compuesto (DCC) y el Diseño Box-Behnken (DBB).
+En este tutorial encontrará cómo se pueden diseñar y analizar experimentos de RSM de segundo orden, en particular el Diseño Central Compuesto (DCC) y el Diseño Box-Behnken (DBB).
 
 ## Ingeniería de Calidad `r fontawesome::fa("ruler-combined")`
 
@@ -88,10 +88,38 @@ Un análisis de capacidad es una herramienta estadística que evalúa si un proc
 
 * [Análisis de capacidad para datos no normales](tutoriales_R/capacidad_datos_no_normales.html){target="_blank"}
 
-Es relativamente común encontrarse con procesos que no siguen la distribución normal, ya sea por que así es como debe comportarse o bien, por errores que suceden a la hora de recolectar, almacenar o procesar los datos. 
+Es relativamente común encontrarse con procesos que no siguen la distribución normal, ya sea porque así es como debe comportarse o bien, por errores que suceden a la hora de recolectar, almacenar o procesar los datos. 
 
-## Elementos básicos de Machine Learning
+## Elementos básicos de Machine Learning `r fontawesome::fa("brain")`
+
+* [Metodologías de minería de datos: KDD, SEMMA y CRISP-DM](tutoriales_R/ml_metodologias.html){target="_blank"}
+
+Introducción al proceso de minería de datos y ejemplo aplicado de CRISP-DM en R.
+
+* [Data wrangling con tidyverse](tutoriales_R/ml_data_wrangling.html){target="_blank"}
+
+Conceptos de *tidy data*, limpieza de nombres con `janitor`, exploración y verbos clave de `dplyr`.
+
+* [Visualización de datos con ggplot2 y storytelling](tutoriales_R/ml_visualizacion.html){target="_blank"}
+
+Guía práctica por capas en `ggplot2` con `ggdist`, `GGally`, `patchwork` y `plotly`.
+
+* [Indicadores de desempeño y validación en clasificación](tutoriales_R/ml_indicadores_desempeno.html){target="_blank"}
+
+Matriz de confusión, precisión, sensibilidad, especificidad, F1, ROC/AUC, KS, *train/test* y validación cruzada (*k-fold*).
+
+* [Aprendizaje supervisado: comparación de clasificadores en R](tutoriales_R/ml_aprendizaje_supervisado.html){target="_blank"}
+
+Regresión logística, árboles de decisión (CART), KNN, SVM y Naïve Bayes comparados dinámicamente con `gt` y curvas ROC.
+
+* [Reducción de dimensionalidad y PCA](tutoriales_R/ml_pca.html){target="_blank"}
+
+Maldición de la dimensionalidad y análisis de componentes principales con `FactoMineR` y `factoextra`.
 
 * [Aprendizaje no supervisado: Clusters](tutoriales_R/cluster.html){target="_blank"}
 
 Es una técnica multivariable para detectar agrupamientos en un conjunto de datos. Puede ser agrupamiento de casos o variables. Se usa cuando se desconocen el número de grupos o conglomerados que existen, o las variables que pertenecen a ellos.
+
+* [Procesamiento de lenguaje natural (NLP) y análisis de sentimiento](tutoriales_R/ml_nlp.html){target="_blank"}
+
+Limpieza de texto con `tm`, matriz documento-término, nube de palabras y clasificación con KNN.

@@ -1,0 +1,211 @@
+---
+title: "Aprendizaje supervisado: comparación de clasificadores en R"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+## Introducción
+
+El aprendizaje supervisado de **clasificación** busca mapear observaciones a categorías predefinidas a partir de un conjunto de entrenamiento etiquetado. En este tutorial se revisan conceptualmente y se comparan en la práctica cinco algoritmos clásicos:
+
+- **Regresión logística**
+- **Árboles de decisión (CART)**
+- **KNN (*k* vecinos más cercanos)**
+- **SVM (*Support Vector Machine*)**
+- **Naïve Bayes**
+
+En todos los casos se recomienda **estandarizar las variables numéricas** (en algunos algoritmos por conveniencia y en otros, como KNN y SVM, por necesidad).
+
+## Marco conceptual breve
+
+- **Regresión logística:** modelo lineal generalizado para respuestas binarias ($Y_i \sim \text{Binomial}(\pi_i, n_i)$) usando función de enlace *logit*. Conviene vigilar la multicolinealidad y la sobredispersión.
+- **Árboles de decisión (CART):** particiones binarias recursivas guiadas por criterios de impureza (Gini, entropía o error de clasificación) y controladas mediante reglas de parada (mínimo de observaciones por nodo, profundidad máxima o ganancia mínima).
+- **KNN:** clasifica según la clase mayoritaria entre los $k$ vecinos más cercanos usando métricas de distancia (euclidiana, Manhattan o Minkowski). No construye un modelo paramétrico previo; el cálculo ocurre al predecir.
+- **SVM:** busca el hiperplano separador de **máximo margen** entre clases. Cuando los datos no son linealmente separables, utiliza el *truco del kernel* (lineal, radial/gaussiano, polinómico o sigmoidal) para proyectarlos a un espacio de mayor dimensión.
+- **Naïve Bayes:** aplica el teorema de Bayes asumiendo (de forma "ingenua") independencia condicional entre predictores.
+
+$$
+P(A \mid B) = \frac{P(B \mid A)P(A)}{P(B)}
+$$
+
+## Preparación de datos y partición
+
+```{r}
+library(tidyverse)
+library(janitor)
+library(skimr)
+library(kknn)
+library(e1071)
+library(caTools)
+library(rpart)
+library(rattle)
+library(pROC)
+library(ROCR)
+library(gt)
+
+datos <- readr::read_csv("datos/Social_Network_Ads.csv", show_col_types = FALSE)
+
+datos_limpios <- janitor::clean_names(datos[, -1]) %>%
+  dplyr::mutate(
+    purchased = factor(purchased),
+    age = scale(age)[, 1],
+    estimated_salary = scale(estimated_salary)[, 1]
+  )
+
+str(datos_limpios)
+```
+
+Dividimos en 75 % entrenamiento y 25 % validación:
+
+```{r}
+set.seed(123)
+split <- caTools::sample.split(datos_limpios$purchased, SplitRatio = 0.75)
+
+entrenamiento <- subset(datos_limpios, split == TRUE)
+validacion <- subset(datos_limpios, split == FALSE)
+```
+
+Para evitar código repetitivo y asegurar que todos los indicadores se calculen de forma consistente, definimos una función auxiliar de evaluación:
+
+```{r}
+evaluar_modelo <- function(nombre, reales, pred_clase, probs) {
+  cm <- table(Real = reales, Predicho = pred_clase)
+  precision <- sum(diag(cm)) / sum(cm)
+  sensibilidad <- cm[2, 2] / sum(cm[2, ])
+  especificidad <- cm[1, 1] / sum(cm[1, ])
+
+  obj_roc <- pROC::roc(reales, probs, quiet = TRUE)
+  auc_val <- as.numeric(pROC::auc(obj_roc))
+
+  pred_rocr <- ROCR::prediction(probs, reales)
+  rend <- ROCR::performance(pred_rocr, "tpr", "fpr")
+  ks_val <- max(rend@y.values[[1]] - rend@x.values[[1]])
+
+  list(
+    cm = cm,
+    roc = obj_roc,
+    resumen = tibble::tibble(
+      Algoritmo = nombre,
+      Precisión = round(precision, 4),
+      Sensibilidad = round(sensibilidad, 4),
+      Especificidad = round(especificidad, 4),
+      AUC = round(auc_val, 4),
+      KS = round(ks_val, 4)
+    )
+  )
+}
+```
+
+## Ajuste de los cinco modelos
+
+### 1. Regresión logística
+
+```{r}
+mod_reg <- glm(purchased ~ ., data = entrenamiento, family = "binomial")
+prob_reg <- predict(mod_reg, newdata = validacion, type = "response")
+pred_reg <- factor(dplyr::if_else(prob_reg > 0.5, 1, 0), levels = c(0, 1))
+
+res_reg <- evaluar_modelo("Regresión logística", validacion$purchased, pred_reg, prob_reg)
+res_reg$cm
+```
+
+### 2. Árbol de decisión (CART)
+
+```{r}
+mod_arbol <- rpart::rpart(purchased ~ ., data = entrenamiento)
+rattle::fancyRpartPlot(mod_arbol, caption = "")
+
+pred_arbol <- predict(mod_arbol, newdata = validacion, type = "class")
+prob_arbol <- predict(mod_arbol, newdata = validacion)[, 2]
+
+res_arbol <- evaluar_modelo("Árbol de decisión (CART)", validacion$purchased, pred_arbol, prob_arbol)
+res_arbol$cm
+```
+
+### 3. KNN (*k* vecinos más cercanos)
+
+```{r}
+mod_knn <- kknn::train.kknn(purchased ~ ., data = entrenamiento, kernel = "gaussian")
+pred_knn <- predict(mod_knn, newdata = validacion)
+prob_knn <- predict(mod_knn, newdata = validacion, type = "prob")[, 2]
+
+res_knn <- evaluar_modelo("KNN", validacion$purchased, pred_knn, prob_knn)
+res_knn$cm
+```
+
+### 4. SVM (kernel radial)
+
+```{r}
+mod_svm <- e1071::svm(purchased ~ ., data = entrenamiento, probability = TRUE, kernel = "radial")
+pred_svm <- predict(mod_svm, newdata = validacion)
+prob_svm <- attr(predict(mod_svm, newdata = validacion, probability = TRUE), "probabilities")[, 2]
+
+res_svm <- evaluar_modelo("SVM (radial)", validacion$purchased, pred_svm, prob_svm)
+res_svm$cm
+```
+
+### 5. Naïve Bayes
+
+```{r}
+mod_nb <- e1071::naiveBayes(purchased ~ ., data = entrenamiento)
+pred_nb <- predict(mod_nb, newdata = validacion)
+prob_nb <- predict(mod_nb, newdata = validacion, type = "raw")[, 2]
+
+res_nb <- evaluar_modelo("Naïve Bayes", validacion$purchased, pred_nb, prob_nb)
+res_nb$cm
+```
+
+## Comparación y selección del modelo
+
+### Curvas ROC comparadas
+
+```{r}
+pROC::ggroc(
+  list(
+    "Logística" = res_reg$roc,
+    "Árbol (CART)" = res_arbol$roc,
+    "KNN" = res_knn$roc,
+    "SVM" = res_svm$roc,
+    "Naïve Bayes" = res_nb$roc
+  ),
+  linewidth = 1
+) +
+  geom_abline(intercept = 1, linetype = 2, color = "gray50") +
+  labs(
+    title = "Comparación de curvas ROC en validación",
+    x = "Especificidad",
+    y = "Sensibilidad",
+    color = "Algoritmo"
+  ) +
+  theme_bw()
+```
+
+### Tabla comparativa dinámica
+
+A diferencia de una tabla ingresada manualmente, aquí las métricas provienen directamente de las predicciones de cada modelo:
+
+```{r}
+tabla_comparativa <- dplyr::bind_rows(
+  res_reg$resumen,
+  res_arbol$resumen,
+  res_knn$resumen,
+  res_svm$resumen,
+  res_nb$resumen
+) %>%
+  dplyr::arrange(desc(AUC))
+
+gt::gt(tabla_comparativa) %>%
+  gt::tab_header(title = "Desempeño comparativo en validación (Social_Network_Ads)")
+```
+
+Al elegir un algoritmo final, no basta con mirar la precisión global: conviene balancear **AUC**, **KS**, **sensibilidad/especificidad** e **interpretabilidad** según el costo real de los falsos positivos y falsos negativos en el problema de negocio.
+
+::: {.callout-note}
+**Nota sobre el archivo de datos:** asegúrese de colocar `Social_Network_Ads.csv` dentro de `tutoriales_R/datos/` antes de renderizar este tutorial.
+:::

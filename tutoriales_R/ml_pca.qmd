@@ -1,0 +1,117 @@
+---
+title: "Reducción de dimensionalidad y PCA"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+## Aprendizaje no supervisado y la maldición de la dimensionalidad
+
+El aprendizaje no supervisado busca descubrir estructura en datos sin una variable de respuesta etiquetada, ya sea para **simplificar la representación** conservando la mayor información posible o para **identificar grupos naturales**.
+
+La *maldición de la dimensionalidad* resume el problema de trabajar con demasiadas variables: a mayor número de dimensiones, aumenta la complejidad computacional y la dispersión de los datos, hasta llegar a un punto en que añadir más variables degrada el desempeño de los algoritmos.
+
+En este tutorial se utiliza el conjunto de datos clásico `USArrests` (arrestos por cada 100 000 habitantes en Estados Unidos en 1973 y porcentaje de población urbana):
+
+- `Murder`: arrestos por asesinato
+- `Assault`: arrestos por asalto
+- `UrbanPop`: porcentaje de población urbana
+- `Rape`: arrestos por violación
+
+```{r}
+library(tidyverse)
+library(FactoMineR)
+library(factoextra)
+library(corrplot)
+library(skimr)
+
+head(USArrests)
+str(USArrests)
+```
+
+Como el PCA requiere variables **numéricas**, un buen primer paso es revisar su matriz de correlaciones:
+
+```{r}
+corrplot::corrplot(
+  cor(USArrests),
+  col = RColorBrewer::brewer.pal(11, "RdBu"),
+  title = "Gráfico de correlaciones",
+  method = "number",
+  type = "upper",
+  mar = c(0, 0, 2, 0)
+)
+```
+
+## Estandarización previa
+
+En el Análisis de Componentes Principales (PCA, o ACP en español) las variables deben estar **estandarizadas**, ya que de lo contrario aquellas con mayor escala numérica dominarían la varianza total:
+
+$$
+z = \frac{x - \mu}{\sigma}
+$$
+
+```{r}
+USArrests_std <- scale(USArrests)
+head(USArrests_std)
+skimr::skim(USArrests_std)
+```
+
+## Ajuste e interpretación del PCA
+
+Construimos los componentes principales usando `FactoMineR::PCA()` (con `scale.unit = FALSE` porque los datos ya fueron estandarizados manualmente):
+
+```{r}
+acp <- FactoMineR::PCA(USArrests_std, graph = FALSE, scale.unit = FALSE)
+summary(acp)
+```
+
+Las dos primeras dimensiones explican en conjunto el **86.7 %** de la varianza total (`62.0 %` la primera y `24.7 %` la segunda).
+
+### Gráfico de variables
+
+```{r}
+factoextra::fviz_pca_var(acp, repel = TRUE) +
+  labs(
+    title = "PCA: representación de variables",
+    x = "Inseguridad ciudadana / Crimen (62.0 %)",
+    y = "Población urbana (24.7 %)"
+  ) +
+  theme_bw()
+```
+
+En la dimensión 1 pesan principalmente `Murder`, `Assault` y `Rape` (puede interpretarse como un índice general de **criminalidad**), mientras que en la dimensión 2 domina `UrbanPop` (**urbanización / población**).
+
+### Gráfico de individuos
+
+```{r}
+factoextra::fviz_pca_ind(acp, axes = c(1, 2), repel = TRUE) +
+  labs(
+    title = "PCA: representación de estados (Dim 1 vs. Dim 2)",
+    x = "Crimen (62.0 %)",
+    y = "Población urbana (24.7 %)"
+  ) +
+  theme_bw()
+```
+
+### Exploración de dimensiones adicionales
+
+También es útil revisar las contribuciones y proyecciones de las dimensiones 3 y 4 cuando se desea verificar si queda información relevante:
+
+```{r}
+factoextra::fviz_pca_ind(acp, axes = c(2, 3), repel = TRUE) +
+  labs(title = "PCA: individuos (Dim 2 vs. Dim 3)") +
+  theme_bw()
+
+factoextra::fviz_pca_ind(acp, axes = c(3, 4), repel = TRUE) +
+  labs(title = "PCA: individuos (Dim 3 vs. Dim 4)") +
+  theme_bw()
+```
+
+::: {.callout-note}
+Para revisar los métodos de agrupamiento (*k*-medias, *clustering* jerárquico y DBSCAN) sobre este mismo caso, consulte el tutorial [Aprendizaje no supervisado: Clusters](cluster.html).
+:::

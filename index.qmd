@@ -44,7 +44,7 @@ Este sitio reúne mis proyectos, recursos docentes para los cursos que imparto y
 
 Soy Steven García Goñi, de Costa Rica (por lo general me dicen Goñi). Cuento con una Licenciatura en Ingeniería Industrial (2020) y una Maestría Académica en Estadística (2025), ambas por la Universidad de Costa Rica.
 
-Disfruto la lectura de clásicos, sobre todo rusos, la filosofía y Dostoievski es, de momento, mi autor favorito; últimamente he explorado literatura japonesa, tras empezar por Poe y el realismo mágico. Puede revisar mis lecturas en [mi biblioteca](biblioteca.html). Fuera de la academia, dedico parte de mi tiempo libre a experimentar con panadería.
+Disfruto la lectura de clásicos, sobre todo rusos, la filosofía; Dostoievski es, de momento, mi autor favorito; últimamente he explorado literatura japonesa, tras empezar por Poe y el realismo mágico. Puede revisar mis lecturas en [mi biblioteca](biblioteca.html). Fuera de la academia, dedico parte de mi tiempo libre a experimentar con panadería.
 
 > **All models are wrong, but some are useful**  
 > — *George Box*

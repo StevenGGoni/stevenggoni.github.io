@@ -132,7 +132,7 @@ pwr::pwr.anova.test(k = 4,
 
 En Minitab utilice: *Estadísticas > Potencia y tamaño de la muestra > ANOVA de un solo factor*.
 
-![Potencia para ANOVA balanceado en Minitab](img\potencia_minitab_anova.png)
+![Potencia para ANOVA balanceado en Minitab](img/potencia_minitab_anova.png)
 
 ### Caso 1: Anova de una vía con grupos desbalanceados
 

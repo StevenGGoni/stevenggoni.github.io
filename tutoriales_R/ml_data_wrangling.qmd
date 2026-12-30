@@ -1,0 +1,154 @@
+---
+title: "Data wrangling: datos ordenados y transformación con tidyverse"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+## *Tidy data* (datos ordenados)
+
+Tener un estándar para organizar datos es casi tan importante como contar con los datos mismos. *Tidy data* ([R for Data Science](https://r4ds.had.co.nz/tidy-data.html){target="_blank"}) es una convención para tablas rectangulares donde:
+
+- Cada **variable** es una columna.
+- Cada **observación** es una fila.
+- Cada **tipo de información** corresponde a una tabla.
+
+::: {.callout-note}
+Si es la primera vez que utiliza R/RStudio, revise primero la [Guía básica de R: Introducción](introduccionR.html).
+:::
+
+## Librerías y notación `paquete::funcion()`
+
+```{r}
+library(tidyverse)
+library(janitor)
+library(skimr)
+library(corrplot)
+```
+
+Usar la notación `paquete::funcion()` tiene dos ventajas prácticas: deja explícito de qué librería proviene cada función y evita conflictos cuando dos paquetes comparten el mismo nombre (por ejemplo, `stats::filter()` vs. `dplyr::filter()`).
+
+## Carga y limpieza inicial de nombres
+
+```{r}
+datos <- readr::read_csv("datos/datos_importantes_del_negocio.csv", show_col_types = FALSE)
+head(datos)
+```
+
+Cuando los nombres de columna tienen espacios o símbolos incómodos (como `#` o `Type 1`), `janitor::clean_names()` los normaliza a `snake_case`:
+
+```{r}
+pkm <- janitor::clean_names(datos)
+head(pkm)
+```
+
+## Exploración rápida
+
+```{r}
+skimr::skim(pkm)
+```
+
+Para variables numéricas, una matriz de correlaciones visual es mucho más fácil de interpretar que una tabla numérica:
+
+```{r}
+vars_num <- pkm %>%
+  dplyr::select(total, hp, attack, defense, sp_atk, sp_def, speed)
+
+corrplot::corrplot(
+  cor(vars_num),
+  type = "upper",
+  method = "square",
+  mar = c(0, 0, 1, 0)
+)
+```
+
+## El operador *pipe* `%>%`
+
+> "Los *pipes* son una poderosa herramienta para expresar claramente una secuencia de múltiples operaciones." (Wickham & Grolemund, 2017)
+
+Permite leer transformaciones encadenadas de izquierda a derecha en lugar de anidar funciones como `f(g(h(x)))`. En RStudio se inserta con `Ctrl + Shift + M`. Más referencias en [R for Data Science: Pipes](https://r4ds.had.co.nz/pipes.html){target="_blank"}.
+
+## Verbos principales de `dplyr`
+
+### Filtrar (`filter`)
+
+```{r}
+# Condición numérica
+pkm %>%
+  dplyr::filter(hp < 30) %>%
+  head()
+
+# Condición de texto con stringr
+pkm %>%
+  dplyr::filter(stringr::str_detect(name, pattern = "Mega")) %>%
+  head()
+
+# Múltiples condiciones combinadas (AND)
+pkm %>%
+  dplyr::filter(type_1 == "Grass", generation == 1, defense >= 90)
+```
+
+### Ordenar (`arrange`) y seleccionar (`select`)
+
+```{r}
+pkm %>%
+  dplyr::filter(type_1 == "Fire", generation == 1) %>%
+  dplyr::arrange(desc(attack)) %>%
+  dplyr::select(name, ataque = attack)
+```
+
+### Crear o transformar columnas (`mutate`)
+
+```{r}
+pkm %>%
+  dplyr::mutate(
+    ratio = round(attack / defense, 2),
+    clase = dplyr::if_else(attack > defense, "Ofensivo", "Defensivo")
+  ) %>%
+  dplyr::select(name, ratio, clase) %>%
+  head()
+```
+
+### Agrupar y resumir (`group_by` + `summarise`)
+
+```{r}
+mega_pkm <- pkm %>%
+  dplyr::filter(stringr::str_detect(name, pattern = "Mega")) %>%
+  dplyr::group_by(type_1) %>%
+  dplyr::summarise(
+    hp = mean(hp),
+    attack = mean(attack),
+    defense = mean(defense),
+    .groups = "drop"
+  ) %>%
+  dplyr::mutate(clase = dplyr::if_else(attack >= defense, "Ofensivo", "Defensivo")) %>%
+  dplyr::arrange(hp)
+
+mega_pkm
+```
+
+## Primer gráfico con `ggplot2`
+
+A partir del resumen anterior podemos construir un gráfico por capas (`data` + `aes` + `geom_*`):
+
+```{r}
+ggplot2::ggplot(data = mega_pkm, aes(x = reorder(type_1, hp), y = hp, fill = clase)) +
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = "Puntos de vida (HP) promedio en megaevoluciones por tipo",
+    x = "Tipo principal",
+    y = "HP promedio",
+    fill = "Perfil"
+  ) +
+  theme_bw()
+```
+
+::: {.callout-note}
+**Nota sobre el archivo de datos:** asegúrese de colocar `datos_importantes_del_negocio.csv` dentro de `tutoriales_R/datos/` antes de renderizar este tutorial.
+:::

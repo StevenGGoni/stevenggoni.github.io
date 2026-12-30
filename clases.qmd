@@ -8,7 +8,7 @@ format:
     code-fold: false
 ---
 
-Aquí encontrará las clases de los diferentes cursos del área de conocimiento Estadística, de la Escuela de Ingeniería Industrial
+Aquí encontrará las clases de los diferentes cursos del área de conocimiento Estadística, de la Escuela de Ingeniería Industrial.
 
 ## II-1120 Estadística para Ingeniería Industrial I
 

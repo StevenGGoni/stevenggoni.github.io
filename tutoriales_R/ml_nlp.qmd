@@ -1,0 +1,155 @@
+---
+title: "Procesamiento de lenguaje natural (NLP) y análisis de sentimiento"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+## Introducción
+
+El procesamiento de lenguaje natural (*Natural Language Processing*, NLP) combina técnicas lingüísticas y de *machine learning* para representar texto no estructurado como datos numéricos y extraer patrones útiles (clasificación de opiniones, detección de temas, filtrado, entre otros).
+
+Dentro de este ecosistema:
+
+- **Web mining:** extracción de información de la web, una fuente masiva y mayoritariamente no estructurada.
+- **Text mining:** derivación de conocimiento o patrones a partir de colecciones de texto escrito.
+
+## Librerías
+
+```{r}
+library(tidyverse)
+library(tm)
+library(wordcloud)
+library(RColorBrewer)
+library(kknn)
+library(pROC)
+library(ROCR)
+```
+
+- `{tm}`: importación, preprocesamiento de texto y creación de la matriz documento-término.
+- `{wordcloud}`: visualización de las palabras más frecuentes en un corpus.
+
+## Caso de aplicación: reseñas de restaurante
+
+Cargamos el archivo `Restaurant_Reviews.tsv` con reseñas etiquetadas según si fueron positivas (`Liked = 1`) o negativas (`0`).
+
+```{r}
+datos <- readr::read_delim("datos/Restaurant_Reviews.tsv", show_col_types = FALSE)
+head(datos)
+```
+
+### 1. Limpieza del texto
+
+Antes de vectorizar el texto, se aplican transformaciones estándar: pasar a minúsculas, eliminar números y signos de puntuación, remover palabras vacías (*stopwords* en inglés), aplicar *stemming* (reducir palabras a su raíz, por ejemplo `loved` → `love`) y limpiar espacios múltiples.
+
+```{r}
+texto <- tm::VectorSource(datos$Review) %>%
+  tm::VCorpus() %>%
+  tm::tm_map(tm::content_transformer(stringr::str_to_lower)) %>%
+  tm::tm_map(tm::removeNumbers) %>%
+  tm::tm_map(tm::removePunctuation) %>%
+  tm::tm_map(tm::removeWords, tm::stopwords(kind = "en")) %>%
+  tm::tm_map(tm::stemDocument) %>%
+  tm::tm_map(tm::stripWhitespace)
+```
+
+### 2. Matriz documento-término (*bag of words*)
+
+Se construye la matriz dispersa eliminando términos extremadamente raros (`removeSparseTerms(0.999)`) y se añade la variable respuesta `liked`.
+
+```{r}
+dtm <- tm::DocumentTermMatrix(texto) %>%
+  tm::removeSparseTerms(0.999) %>%
+  as.matrix() %>%
+  as.data.frame() %>%
+  dplyr::mutate(liked = as.factor(datos$Liked))
+
+head(dtm[, 1:10])
+```
+
+### 3. Nube de palabras
+
+```{r}
+conteo_palabras <- dtm %>%
+  tidyr::pivot_longer(!liked, names_to = "Palabras", values_to = "Cantidad") %>%
+  dplyr::group_by(Palabras) %>%
+  dplyr::summarise(Cantidad = sum(Cantidad), .groups = "drop")
+
+head(conteo_palabras)
+
+wordcloud::wordcloud(
+  conteo_palabras$Palabras,
+  conteo_palabras$Cantidad,
+  random.order = FALSE,
+  min.freq = 15,
+  rot.per = 0.15,
+  colors = RColorBrewer::brewer.pal(8, "Oranges")
+)
+```
+
+### 4. Clasificación con KNN y evaluación
+
+Ajustamos un modelo KNN (`kknn::train.kknn`) sobre la matriz documento-término y evaluamos precisión, curva ROC/AUC y estadístico KS.
+
+```{r}
+mod_knn <- kknn::train.kknn(as.factor(liked) ~ ., data = dtm)
+
+y_pred_knn <- predict(mod_knn, dtm)
+confusion <- table(Real = dtm$liked, Predicho = y_pred_knn)
+confusion
+
+precision <- sum(diag(confusion)) / sum(confusion)
+sprintf("Precisión: %.4f", precision)
+```
+
+#### Curva ROC y AUC
+
+```{r}
+probabilidades <- predict(mod_knn, newdata = dtm, type = "prob")
+obj_roc <- pROC::roc(dtm$liked, probabilidades[, 2], quiet = TRUE)
+auc_val <- as.numeric(pROC::auc(obj_roc))
+
+pROC::ggroc(obj_roc, color = "darkred", linewidth = 1.5) +
+  geom_abline(intercept = 1, linetype = 2) +
+  labs(
+    x = "Especificidad",
+    y = "Sensibilidad",
+    title = sprintf("Curva ROC (AUC = %.4f)", auc_val)
+  ) +
+  theme_bw()
+```
+
+#### Estadístico KS
+
+```{r}
+pred <- ROCR::prediction(probabilidades[, 2], dtm$liked)
+rendimiento <- ROCR::performance(pred, "tpr", "fpr")
+atributos <- attributes(rendimiento)
+
+datos_ks <- data.frame(
+  a = c(0, 1 - atributos$alpha.values[[1]][-1]),
+  x = atributos$x.values[[1]],
+  y = atributos$y.values[[1]]
+)
+
+ks_val <- max(datos_ks$y - datos_ks$x)
+
+ggplot2::ggplot(datos_ks) +
+  geom_line(aes(a, y = x), color = "darkred", linewidth = 1.5) +
+  geom_line(aes(a, y = y), color = "darkblue", linewidth = 1.5) +
+  labs(
+    title = sprintf("Curva KS (KS = %.4f)", ks_val),
+    x = "Probabilidad",
+    y = "Acumulado"
+  ) +
+  theme_bw()
+```
+
+::: {.callout-note}
+**Nota sobre validación y datos:** en un proyecto aplicado, conviene separar entrenamiento y prueba antes de entrenar el modelo para evitar sobreestimar el AUC y el KS. Asegúrese de colocar `Restaurant_Reviews.tsv` en `tutoriales_R/datos/` antes de renderizar este tutorial.
+:::

@@ -1,0 +1,129 @@
+---
+title: "Metodologías de minería de datos: KDD, SEMMA y CRISP-DM"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+## Proceso de minería de datos
+
+El proceso de minería de datos debe ser confiable y repetible incluso para personas con poca experiencia previa en el área. Se define como el conjunto de técnicas y tecnologías que permiten explorar grandes conjuntos de datos, de manera automática o semiautomática, con el objetivo de encontrar patrones que describan o predigan el comportamiento de los datos en un determinado contexto.
+
+En esencia, es la búsqueda de relaciones, correlaciones, dependencias, asociaciones, modelos, estructuras, tendencias y segmentos (clústeres) mediante métodos **matemáticos**, **estadísticos** o **algorítmicos**, con la meta principal de apoyar la **toma de decisiones**.
+
+Las tres metodologías dominantes son:
+
+- **KDD** (*Knowledge Discovery in Databases*)
+- **SEMMA** (*Sample, Explore, Modify, Model, Assess*)
+- **CRISP-DM** (*Cross-Industry Standard Process for Data Mining*)
+
+### KDD
+
+Propuesta por Fayyad, Piatetsky-Shapiro y Smyth en 1996 ([artículo original](https://www.aaai.org/Papers/KDD/1996/KDD96-014.pdf){target="_blank"}), es un proceso iterativo e interactivo con cinco fases:
+
+1. Selección
+2. Preprocesamiento
+3. Transformación
+4. Minería de datos
+5. Evaluación e interpretación / implantación
+
+Dentro de KDD, la minería de datos propiamente dicha (el uso de algoritmos para extraer patrones) representa el **corazón** del proceso.
+
+### SEMMA
+
+Acrónimo de sus cinco fases: *Sample, Explore, Modify, Model, Assess*. Impulsada por SAS Institute ([documentación](https://documentation.sas.com/doc/en/emref/14.3/n061bzurmej4j3n1jnj8bbjjm1a2.htm){target="_blank"}), la define como el proceso de selección, exploración y modelamiento de grandes cantidades de datos para descubrir patrones de negocio desconocidos.
+
+### CRISP-DM
+
+Introducida en 1999 y ampliamente promovida por IBM ([guía de referencia](https://www.ibm.com/docs/es/spss-modeler/saas?topic=dm-crisp-help-overview){target="_blank"}), es el estándar más extendido en la industria. Consta de seis fases:
+
+1. **Comprensión del negocio:** objetivos, requerimientos y definición del problema.
+2. **Comprensión de los datos:** obtención, exploración inicial, evaluación de calidad y patrones obvios.
+3. **Preparación de los datos:** selección, limpieza y transformación.
+4. **Modelado:** selección y ajuste de algoritmos de minería de datos o *machine learning*.
+5. **Evaluación:** verificar si los resultados responden a los objetivos del negocio e identificar aspectos pendientes.
+6. **Implementación (despliegue):** poner los modelos en producción y establecer un esquema de actualización periódica.
+
+## Ejemplo aplicado de CRISP-DM en R
+
+### 1. Comprensión del negocio
+
+Suponga que una empresa desea mejorar el público objetivo de sus anuncios en redes sociales, dirigiéndolos hacia personas con mayor probabilidad de realizar una compra a partir de características sociodemográficas.
+
+### 2. Comprensión de los datos
+
+Cargamos las librerías necesarias y el conjunto de datos `Social_Network_Ads.csv`.
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(rpart)
+library(rattle)
+
+datos <- readr::read_csv("datos/Social_Network_Ads.csv")
+
+head(datos)
+tail(datos)
+```
+
+El paquete `skimr` permite inspeccionar rápidamente estadísticos descriptivos, tipos de datos y posibles valores faltantes:
+
+```{r}
+skimr::skim(datos)
+```
+
+### 3. Preparación de los datos
+
+La columna `User ID` es únicamente un identificador y no aporta información sociodemográfica útil para predecir compras, por lo que conviene eliminarla. Además, `Purchased` (`0`/`1`) es una variable dicotómica y debe convertirse a `factor`.
+
+```{r}
+# Dos formas equivalentes de eliminar la columna User ID:
+datos_limpios1 <- datos[, -1]
+
+datos_limpios <- datos %>%
+  dplyr::select(-`User ID`) %>%
+  dplyr::mutate(Compra = factor(Purchased)) %>%
+  dplyr::select(-Purchased)
+
+str(datos_limpios)
+```
+
+### 4. Modelado
+
+Para ilustrar esta fase se ajusta un árbol de clasificación (`rpart`), útil porque sus reglas resultan fáciles de interpretar por audiencias no técnicas.
+
+```{r}
+arbol <- rpart::rpart(
+  Compra ~ Gender + Age + EstimatedSalary,
+  data = datos_limpios
+)
+
+rattle::fancyRpartPlot(arbol, caption = "")
+```
+
+### 5. Evaluación
+
+Con `predict()` obtenemos las clases predichas y construimos la matriz de confusión. Más adelante, en el tutorial de indicadores de desempeño, se profundiza en métricas adicionales y en la validación fuera de muestra (*train/test* y *k-fold*).
+
+```{r}
+prediccion <- predict(arbol, type = "class")
+tabla_confusion <- table(Real = datos_limpios$Compra, Predicho = prediccion)
+tabla_confusion
+
+# Porcentaje de clasificación correcta (precisión)
+precision <- sum(diag(tabla_confusion)) / sum(tabla_confusion)
+sprintf("Precisión: %.2f%%", precision * 100)
+```
+
+### 6. Implementación
+
+En un entorno real, el modelo se integra en la estrategia de segmentación de campañas y se establece un ciclo de monitoreo y reentrenamiento periódico para evitar que el desempeño se degrade ante cambios en el comportamiento de los usuarios o del mercado.
+
+::: {.callout-note}
+**Nota sobre el archivo de datos:** asegúrese de colocar `Social_Network_Ads.csv` dentro de `tutoriales_R/datos/` antes de renderizar este tutorial.
+:::

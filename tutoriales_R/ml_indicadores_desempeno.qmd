@@ -1,0 +1,263 @@
+---
+title: "Indicadores de desempeño y validación en clasificación"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+## Introducción
+
+Estos indicadores aplican **únicamente** a modelos de aprendizaje supervisado para **clasificación**. Permiten evaluar y comparar la calidad predictiva de distintos algoritmos y detectar problemas como el desbalance de clases o el sobreajuste.
+
+### Preparación y modelo base
+
+Se utiliza el conjunto de datos `kyphosis` (incluido en `rpart`), cuyo objetivo es predecir la presencia de cifosis (curvatura de la columna) en niñas y niños luego de una cirugía espinal, a partir de:
+
+- `Age`: edad en meses
+- `Number`: número de vértebras involucradas
+- `Start`: número de la vértebra superior operada
+
+```{r}
+library(tidyverse)
+library(rpart)
+library(rattle)
+library(skimr)
+library(pROC)
+library(ROCR)
+library(caTools)
+library(caret)
+
+curvatura <- rpart::kyphosis
+head(curvatura)
+skimr::skim(curvatura)
+```
+
+Ajustamos un árbol de clasificación inicial:
+
+```{r}
+arbol <- rpart::rpart(Kyphosis ~ ., data = curvatura)
+
+rattle::fancyRpartPlot(
+  arbol,
+  palettes = "Set1",
+  caption = "",
+  main = "Árbol de decisión para cifosis"
+)
+```
+
+## Matriz de confusión y métricas derivadas
+
+La matriz de confusión contrasta las clases reales frente a las predichas por el modelo. Si denotamos:
+
+- $a$: verdaderos negativos (VN)
+- $b$: falsos positivos (FP)
+- $c$: falsos negativos (FN)
+- $d$: verdaderos positivos (VP)
+
+```{r}
+reales <- curvatura$Kyphosis
+predichos <- predict(arbol, newdata = curvatura, type = "class")
+matriz <- table(Real = reales, Predicho = predichos)
+matriz
+```
+
+### Precisión ($P$, *accuracy*)
+
+Proporción total de predicciones correctas:
+
+$$
+P = \frac{a + d}{a + b + c + d}
+$$
+
+### Error ($e$)
+
+Proporción total de predicciones incorrectas ($e = 1 - P$). Tanto $P$ como $e$ pueden resultar engañosos cuando las clases están desbalanceadas.
+
+### Precisión positiva ($PP$, sensibilidad / *recall*)
+
+Proporción de casos positivos correctamente identificados:
+
+$$
+PP = \frac{d}{c + d}
+$$
+
+### Precisión negativa ($PN$, especificidad)
+
+Proporción de casos negativos correctamente identificados:
+
+$$
+PN = \frac{a}{a + b}
+$$
+
+### Exactitud ($Ex$, *precision*)
+
+De los casos predichos como positivos, proporción que realmente lo es:
+
+$$
+Ex = \frac{d}{b + d}
+$$
+
+### Puntuación $F_1$
+
+Media armónica entre exactitud ($Ex$) y sensibilidad ($PP$):
+
+$$
+F_1 = \frac{2}{Ex^{-1} + PP^{-1}} = \frac{d}{d + \frac{1}{2}(b + c)}
+$$
+
+```{r}
+precision <- sum(diag(matriz)) / sum(matriz)
+error <- 1 - precision
+
+vn <- matriz[1, 1]
+fp <- matriz[1, 2]
+fn <- matriz[2, 1]
+vp <- matriz[2, 2]
+
+sensibilidad <- vp / (fn + vp)
+especificidad <- vn / (vn + fp)
+ex_pos <- vp / (fp + vp)
+f1 <- 2 / (ex_pos^-1 + sensibilidad^-1)
+
+tibble::tibble(
+  Métrica = c("Precisión (Accuracy)", "Error", "Sensibilidad (PP / Recall)",
+              "Especificidad (PN)", "Exactitud (Precision)", "F1"),
+  Valor = round(c(precision, error, sensibilidad, especificidad, ex_pos, f1), 4)
+)
+```
+
+## Curva ROC y AUC
+
+La curva ROC (*Receiver Operating Characteristic*) evalúa el desempeño del clasificador en todos los umbrales de probabilidad posibles. El **AUC** (*Area Under the Curve*) resume esa curva en un único valor entre $0$ y $1$.
+
+```{r}
+probabilidades <- predict(arbol, newdata = curvatura)
+obj_roc <- pROC::roc(reales, probabilidades[, 2], quiet = TRUE)
+auc_val <- as.numeric(pROC::auc(obj_roc))
+
+pROC::ggroc(obj_roc, color = "darkred", linewidth = 1.5) +
+  geom_abline(intercept = 1, linetype = 2) +
+  labs(
+    x = "Especificidad",
+    y = "Sensibilidad",
+    title = sprintf("Curva ROC (AUC = %.4f)", auc_val)
+  ) +
+  theme_bw()
+```
+
+## Estadístico KS (Kolmogorov-Smirnov)
+
+El **KS** mide la máxima separación entre las distribuciones acumuladas relativas de ambas clases ordenadas según la probabilidad predicha. Como referencia práctica en scoring/clasificación, valores menores a `0.20` suelen indicar poder predictivo débil, entre `0.20` y `0.70` un desempeño razonable a bueno, y valores mayores a `0.70` merecen revisión por posible sobreajuste.
+
+```{r}
+pred <- ROCR::prediction(probabilidades[, 2], reales)
+rendimiento <- ROCR::performance(pred, "tpr", "fpr")
+atributos <- attributes(rendimiento)
+
+datos_ks <- data.frame(
+  a = c(0, 1 - atributos$alpha.values[[1]][-1]),
+  x = atributos$x.values[[1]],
+  y = atributos$y.values[[1]]
+)
+
+ks_val <- max(datos_ks$y - datos_ks$x)
+
+ggplot2::ggplot(datos_ks) +
+  geom_line(aes(a, y = x), color = "darkred", linewidth = 1.5) +
+  geom_line(aes(a, y = y), color = "darkblue", linewidth = 1.5) +
+  labs(
+    title = sprintf("Curva KS (KS = %.4f)", ks_val),
+    x = "Probabilidad",
+    y = "Acumulado"
+  ) +
+  theme_bw()
+```
+
+## Métodos de validación
+
+Evaluar un modelo sobre los mismos datos usados para entrenarlo produce estimaciones optimistas y oculta el **sobreajuste** (*overfitting*), que ocurre cuando el algoritmo memoriza el ruido en lugar de aprender la señal generalizable.
+
+### División entrenamiento / prueba (*train / test*)
+
+```{r}
+set.seed(20240924)
+split <- caTools::sample.split(curvatura$Kyphosis, SplitRatio = 0.80)
+
+entrenamiento <- subset(curvatura, split == TRUE)
+prueba <- subset(curvatura, split == FALSE)
+
+arbol_ent <- rpart::rpart(Kyphosis ~ ., data = entrenamiento)
+
+reales_prueba <- prueba$Kyphosis
+pred_prueba_cl <- predict(arbol_ent, newdata = prueba, type = "class")
+matriz_prueba <- table(Real = reales_prueba, Predicho = pred_prueba_cl)
+matriz_prueba
+
+sprintf("Precisión en prueba: %.4f", sum(diag(matriz_prueba)) / sum(matriz_prueba))
+```
+
+Evaluación de ROC/AUC y KS en el conjunto de prueba:
+
+```{r}
+prob_prueba <- predict(arbol_ent, newdata = prueba)
+roc_prueba <- pROC::roc(reales_prueba, prob_prueba[, 2], quiet = TRUE)
+auc_prueba <- as.numeric(pROC::auc(roc_prueba))
+
+pROC::ggroc(roc_prueba, color = "darkred", linewidth = 1.5) +
+  geom_abline(intercept = 1, linetype = 2) +
+  labs(
+    x = "Especificidad",
+    y = "Sensibilidad",
+    title = sprintf("Curva ROC en prueba (AUC = %.4f)", auc_prueba)
+  ) +
+  theme_bw()
+```
+
+### Validación cruzada (*k-fold*)
+
+Divide el conjunto de datos en $k$ pliegues (habitualmente $5$ o $10$). En cada iteración se entrena con $k - 1$ pliegues y se evalúa en el pliegue restante, promediando luego los indicadores de desempeño.
+
+```{r}
+set.seed(20240924)
+pliegues <- caret::createFolds(curvatura$Kyphosis, k = 10)
+
+indicadores <- pliegues %>%
+  purrr::map(function(idx) {
+    ent <- curvatura[-idx, ]
+    val <- curvatura[idx, ]
+
+    modelo <- rpart::rpart(Kyphosis ~ ., data = ent)
+    pred_cl <- predict(modelo, newdata = val, type = "class")
+    reales_val <- val$Kyphosis
+
+    cm <- table(reales_val, pred_cl)
+    p <- sum(diag(cm)) / sum(cm)
+
+    prob <- predict(modelo, newdata = val)
+    auc <- as.numeric(pROC::auc(reales_val, prob[, 2], quiet = TRUE))
+
+    list(cm = cm, precision = p, auc = auc)
+  })
+
+precision_kfolds <- purrr::map_dbl(indicadores, "precision")
+auc_kfolds <- purrr::map_dbl(indicadores, "auc")
+
+tibble::tibble(
+  Métrica = c("Precisión (10-fold)", "AUC (10-fold)"),
+  Media = round(c(mean(precision_kfolds), mean(auc_kfolds)), 4),
+  DE = round(c(sd(precision_kfolds), sd(auc_kfolds)), 4)
+)
+```
+
+### *Leave-one-out* (LOO)
+
+Es el caso extremo de *k-fold* donde $k = n$. Aunque reduce el sesgo en muestras muy pequeñas, suele omitirse en proyectos aplicados con muchos registros debido a su alto costo computacional.
+
+::: {.callout-tip}
+Para reportar el desempeño real de un modelo, utilice **siempre** las métricas obtenidas mediante validación (*test* o *k-fold*). Las métricas sobre los datos de entrenamiento solo sirven como punto de comparación para detectar sobreajuste.
+:::

@@ -14,7 +14,7 @@ library(fontawesome)
 
 ```
 
-En esta sección encontrará infografías organizadas en pestañas para facilitar su consulta. Todo el material, exceptuando aquel etiquetado como externo, es de mi autoría.
+En esta sección encontrará infografías organizadas por tema para facilitar su consulta. Todo el material, exceptuando aquel etiquetado como externo, es de mi autoría.
 
 ## Inferencia estadística `r fontawesome::fa("chalkboard-user")`
 

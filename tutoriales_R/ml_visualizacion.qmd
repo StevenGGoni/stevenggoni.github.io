@@ -1,0 +1,228 @@
+---
+title: "Visualización de datos con ggplot2 y storytelling"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+execute:
+  warning: false
+  message: false
+---
+
+## Motivación y comunicación (*storytelling*)
+
+La visualización de datos es en parte arte y en parte ciencia. Debe transmitir la información con precisión —sin distorsionar magnitudes ni confundir al lector— y, al mismo tiempo, ser estéticamente clara para facilitar la interpretación.
+
+Toda visualización busca comunicar una idea a una audiencia. Contar una historia clara con datos evita que cada persona invente una interpretación distinta y ayuda a enfocar la atención en los hallazgos relevantes.
+
+> Nunca asuma que su audiencia puede procesar rápidamente pantallas visuales complejas.
+
+## Librerías y carga de datos
+
+```{r}
+library(tidyverse)
+library(janitor)
+library(GGally)
+library(patchwork)
+library(ggdist)
+library(plotly)
+
+link <- "https://gist.githubusercontent.com/armgilles/194bcff35001e7eb53a2a8b441e8b2c6/raw/92200bc0a673d5ce2110aaad4544ed6c4010f687/pokemon.csv"
+
+datos <- readr::read_csv(link, show_col_types = FALSE) %>%
+  janitor::clean_names()
+```
+
+## Funcionamiento por capas en `ggplot2`
+
+`ggplot2` construye gráficos por capas combinadas con `+`:
+
+1. **Datos (`data`)**
+2. **Estética / mapeo (`aes`)**
+3. **Geometría (`geom_*`)**
+4. **Escalas, facetas, etiquetas y tema (`labs`, `facet_*`, `theme_*`)**
+
+```{r}
+datos %>%
+  ggplot2::ggplot(aes(x = hp, y = attack, color = factor(generation))) +
+  geom_point(alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Relación entre puntos de vida y ataque por generación",
+    x = "Puntos de vida (HP)",
+    y = "Puntos de ataque",
+    color = "Generación"
+  ) +
+  theme_bw()
+```
+
+## Distribuciones: histogramas, densidad y boxplots
+
+### Histograma interactivo
+
+Para estimar una cantidad inicial de clases se puede usar la regla de Sturges: $1 + \log_2(N)$.
+
+```{r}
+1 + log2(nrow(datos))
+
+p <- datos %>%
+  ggplot2::ggplot(aes(total)) +
+  geom_histogram(bins = 11, fill = "darkred", color = "black", alpha = 0.6) +
+  labs(title = "Histograma del total", x = "Estadística total", y = "Conteo") +
+  theme_bw()
+
+plotly::ggplotly(p)
+```
+
+### Facetas para evitar gráficos saturados
+
+```{r}
+datos %>%
+  dplyr::filter(type_1 %in% c("Grass", "Fire", "Ghost")) %>%
+  ggplot2::ggplot(aes(total, fill = type_1)) +
+  geom_histogram(bins = 7, color = "white") +
+  scale_fill_brewer(palette = "Pastel1") +
+  facet_grid(~type_1) +
+  labs(title = "Histograma del total por tipo", x = "Estadística total", y = "Conteo") +
+  theme_bw() +
+  theme(
+    legend.position = "none",
+    axis.text.x = element_text(angle = 30, hjust = 1)
+  )
+```
+
+### Histograma con curva de densidad
+
+```{r}
+datos %>%
+  ggplot2::ggplot(aes(x = total, y = after_stat(density))) +
+  geom_histogram(bins = 11, fill = "darkred", color = "darkred", alpha = 0.6) +
+  geom_density(linewidth = 1.2, color = "darkred") +
+  labs(title = "Distribución del total", x = "Estadística total", y = "Densidad") +
+  theme_bw()
+```
+
+### Violín + boxplot (orden de capas)
+
+El orden de las capas importa: si se dibuja primero el *boxplot* y luego el *violín*, este último lo ocultará.
+
+```{r}
+datos %>%
+  dplyr::mutate(generation = factor(generation)) %>%
+  ggplot2::ggplot(aes(x = generation, y = total, fill = generation)) +
+  geom_violin() +
+  geom_boxplot(width = 0.25, fill = "white") +
+  scale_fill_brewer(palette = "Dark2") +
+  labs(title = "Distribución del total por generación", x = "Generación", y = "Total") +
+  theme_bw() +
+  theme(legend.position = "none")
+```
+
+## Dispersión, facetas y cuantiles
+
+### Dispersión con tendencia y `facet_wrap` vs. `facet_grid`
+
+- `facet_grid(cyl ~ class)` muestra todas las celdas de la cuadrícula aunque estén vacías.
+- `facet_wrap(cyl ~ class)` acomoda solo las combinaciones existentes.
+
+```{r}
+datos %>%
+  ggplot2::ggplot(aes(x = speed, y = attack, color = factor(generation))) +
+  geom_point(alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE) +
+  scale_color_brewer(palette = "Spectral") +
+  facet_wrap(~generation) +
+  labs(title = "Velocidad vs. ataque por generación", x = "Velocidad", y = "Ataque") +
+  theme_bw() +
+  theme(legend.position = "none")
+```
+
+### Gráfico cuantil-cuantil (Q-Q)
+
+```{r}
+datos %>%
+  ggplot2::ggplot(aes(sample = total)) +
+  geom_qq() +
+  geom_qq_line(color = "red") +
+  labs(title = "Gráfico cuantil-cuantil", x = "Cuantiles teóricos", y = "Muestra") +
+  theme_bw()
+```
+
+## Gráficos de barras, conteo y lluvia (*raincloud*)
+
+### Barras (promedio por grupo)
+
+```{r}
+datos %>%
+  dplyr::group_by(generation) %>%
+  dplyr::summarise(speed = mean(speed), .groups = "drop") %>%
+  ggplot2::ggplot(aes(factor(generation), speed)) +
+  geom_col(fill = "darkgoldenrod1") +
+  labs(title = "Promedio de velocidad por generación", x = "Generación", y = "Velocidad promedio") +
+  theme_bw(base_size = 12)
+```
+
+### Gráfico de lluvia / tormenta (`ggdist`)
+
+```{r}
+datos %>%
+  dplyr::mutate(generation = factor(generation)) %>%
+  dplyr::filter(generation %in% c(1, 2, 3)) %>%
+  ggplot2::ggplot(aes(y = total, x = generation, fill = generation, color = generation)) +
+  ggdist::stat_halfeye(
+    adjust = 0.5, width = 0.6, .width = 0,
+    justification = -0.2, point_colour = NA, alpha = 0.85
+  ) +
+  geom_boxplot(width = 0.15, alpha = 0.5) +
+  ggdist::stat_dots(side = "left", justification = 1.1, alpha = 0.8) +
+  scale_fill_brewer(palette = "Dark2") +
+  scale_color_brewer(palette = "Dark2") +
+  coord_flip() +
+  labs(title = "Gráfico de lluvia por generación", x = "Generación", y = "Total") +
+  theme_bw() +
+  theme(legend.position = "none")
+```
+
+## Gráficos combinados: `GGally` y `patchwork`
+
+```{r}
+datos_preparados <- datos %>%
+  dplyr::mutate(generation = factor(generation)) %>%
+  dplyr::select(-number, -name, -type_1, -type_2)
+
+GGally::ggpairs(datos_preparados, aes(color = generation)) +
+  scale_color_brewer(palette = "Dark2")
+```
+
+Con `patchwork`, `+` une en columnas y `/` apila en filas:
+
+```{r}
+histograma <- datos %>%
+  ggplot2::ggplot(aes(total)) +
+  geom_histogram(bins = 11, fill = "darkred", color = "darkred", alpha = 0.7) +
+  labs(title = "Histograma", x = "Total", y = "Conteo") +
+  theme_bw()
+
+densidad <- datos %>%
+  ggplot2::ggplot(aes(total)) +
+  geom_density(fill = "darkred", alpha = 0.5) +
+  labs(title = "Densidad", x = "Total", y = "Densidad") +
+  theme_bw()
+
+violin <- datos %>%
+  dplyr::mutate(generation = factor(generation)) %>%
+  ggplot2::ggplot(aes(x = generation, y = total, fill = generation)) +
+  geom_violin() +
+  geom_boxplot(width = 0.25, fill = "white") +
+  scale_fill_brewer(palette = "Dark2") +
+  labs(title = "Violín + boxplot", x = "Generación", y = "Total") +
+  theme_bw() +
+  theme(legend.position = "none")
+
+(histograma + densidad) / violin
+```
+
+## Reflexión final
+
+> **Las figuras simples y limpias evitan distracciones, son fáciles de leer y permiten que la audiencia se enfoque en los puntos más importantes que desea presentar.**

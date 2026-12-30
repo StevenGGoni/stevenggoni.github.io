@@ -238,9 +238,9 @@ Esto significa que utilizando un $2^7$, de E hasta L se obtiene el número de la
 
 Los datos ya se encuentran aleatorizados, por lo que no requieren tratamiento adicional. Cada pestaña es una fracción.
 
-* [Datos](datos/Datos_fraccionado.xlsx)
+* <a href="datos/Datos_fraccionado.xlsx" download>Datos</a>
 
-* [Orden fracciones](datos/Orden de fracciones.xlsx)
+* <a href="datos/Orden de fracciones.xlsx" download>Orden fracciones</a>
 
 # Preguntas
 
