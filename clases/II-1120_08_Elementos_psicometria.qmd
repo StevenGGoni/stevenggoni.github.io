@@ -750,15 +750,15 @@ Por la "dificultad" de las ecuaciones, en este curso se aborda este tema con el 
 
 :::::: {.columns}
 
-::: {.column width="12%"}
+::: {.column width="20%"}
 
 * Se le hace entrega de un ejemplo en formato video, así como el [conjunto de datos](https://stevenggoni.github.io/clases/data/II-1120_08_Ejercicio integrador.xlsx) empleado.
 
 :::
 
-::: {.column .img-fit}
+::: {.column .img-fit width="80%"}
 
-{{< video https://youtu.be/td29R-kAeJc height="720" >}}
+{{< video https://youtu.be/td29R-kAeJc width="100%" height="100%" >}}
 
 :::
 

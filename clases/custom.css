@@ -294,6 +294,14 @@
   border-radius: 8px;
 }
 
+.reveal .slides section.bloques .column.img-fit iframe {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: calc(780px - 30px) !important;
+  border: none;
+  border-radius: 8px;
+}
+
 /* =====================================================
    Slides de Transición (Solo Título H1)
    ===================================================== */
